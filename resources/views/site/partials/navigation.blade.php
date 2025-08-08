@@ -18,136 +18,19 @@
                             <nav class="main-menu show navbar-expand-md">
                                 <div class="navbar-collapse collapse clearfix" id="navbarSupportedContent">
                                     <ul class="navigation clearfix">
-                                        <li class="dropdown2 current"><a href="#">Home</a>
-                                            <ul>
-                                                <li><a href="index-2.html">Home Page 01</a></li>
-                                                <li><a href="home02.html">Home Page 02</a></li>
-                                                <li><a href="home03.html">Home Page 03</a></li>
-                                                <li><a href="home04.html">Home Page 04</a></li>
-                                                <li><a href="home05.html">Home Page 05</a></li>
-                                                <li><a href="home06.html">Home Page 06</a></li>
-                                                <li><a href="home07.html">Home Page 07</a></li>
-                                                <li><a href="home08.html">Home Page 08</a></li>
-                                                <li class="current"><a href="home09.html">Home Page 09</a>
-                                                </li>
-                                                <li><a href="home10.html">Home Page 10</a></li>
-                                            </ul>
-                                        </li>
-                                        <li class="dropdown2"><a href="#">Listing Car</a>
-                                            <ul>
-                                                <li><a href="listing-list.html">Listing list</a>
-                                                </li>
-                                                <li class="dropdown2"><a href="#">Listing grid</a>
-                                                    <ul>
-                                                        <li><a href="listing-grid.html">Listing grid V1</a>
-                                                        </li>
-                                                        <li><a href="listing-grid2.html">Listing grid V2</a>
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                                <li class="dropdown2"><a href="#">Listing grid map</a>
-                                                    <ul>
-                                                        <li><a href="listing-grid-map.html">Listing map V1
-                                                            </a></li>
-                                                        <li><a href="listing-list-map.html">Listing map
-                                                                V2</a></li>
-                                                    </ul>
-                                                </li>
-                                                <li class="dropdown2"><a href="#">Listing detail</a>
-                                                    <ul>
-                                                        <li><a href="listing-detail-v1.html">Listing detail
-                                                                V1</a></li>
-                                                        <li><a href="listing-detail-v2.html">Listing detail
-                                                                V2</a></li>
-                                                        <li><a href="listing-detail-v3.html">Listing detail
-                                                                V3</a></li>
-                                                        <li><a href="listing-detail-v4.html">Listing detail
-                                                                V4</a></li>
-                                                        <li><a href="listing-detail-v5.html">Listing detail
-                                                                V5</a></li>
-                                                    </ul>
-                                                </li>
-                                            </ul>
-                                        </li>
-                                        <li class="dropdown2"><a href="#">Page</a>
-                                            <ul>
-                                                <li><a href="about-us.html">About Us</a></li>
-                                                <li><a href="faq.html">Faq's</a></li>
-                                                <li><a href="pricing.html">Pricing</a></li>
-                                                <li><a href="compare.html">Compare</a></li>
-
-                                                <li class="dropdown2"><a href="#">Dealer</a>
-                                                    <ul>
-                                                        <li><a href="dealer-listing.html">Dealer listing</a>
-                                                        </li>
-                                                        <li><a href="dealer-detail.html">Dealer detail</a>
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                                <li class="dropdown2"><a href="#">Agents</a>
-                                                    <ul>
-                                                        <li><a href="sale-agents.html">Sale agents</a></li>
-                                                        <li><a href="sale-agents-detail.html">Sale agents
-                                                                detail</a></li>
-                                                    </ul>
-                                                </li>
-                                                <li><a href="dashboard.html">Dashboard</a></li>
-                                            </ul>
-                                        </li>
-
-                                        <li class="dropdown2"><a href="#">Blog</a>
-                                            <ul>
-                                                <li><a href="blog.html">Blog List</a></li>
-                                                <li><a href="blog-grid.html">Blog Grid</a></li>
-                                                <li><a href="blog-detail.html">Blog Detail</a></li>
-                                            </ul>
-                                        </li>
-
-                                        <li><a href="contact.html">Contact</a></li>
+                                        <li class="current"><a href="/">Home</a></li>
+                                        <li><a href="/deals">Deals</a></li>
+                                        <li><a href="/about">About</a></li>
+                                        <li><a href="/faq">FAQ</a></li>
+                                        <li><a href="/testimonial">Testimonial</a></li>
                                     </ul>
                                 </div>
                             </nav>
                             <!-- Main Menu End-->
                         </div>
                         <div class="header-account flex align-center">
-                            <div class="search-mobie">
-                                <a href="#" class="header-search-icon flex items-center justify-center">
-                                    <i class="icon-autodeal-search search-icon fs-20"></i>
-                                    <i class="icon-autodeal-plus search-icon fs-20"></i>
-                                </a>
-                                <div class="wd-find-select">
-                                    <form method="post">
-                                        <div class="form-group-1 search-form form-style2 relative">
-                                            <i class="icon-autodeal-search"></i>
-                                            <input type="search" class="search-field" id="search-terms"
-                                                placeholder="Search..." value="" name="s" title="Search for"
-                                                required="">
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
 
-                            <a href="#" class="header-favorite flex items-center justify-center">
-                                <i class="icon-autodeal-favorite fs-18"></i>
-                            </a>
-                            <div class="register">
-                                <ul class="flex align-center">
-                                    <li>
-                                        <i class="icon-autodeal-user fs-20"></i>
-                                    </li>
-                                    <li class="">
-                                        <a href="#" data-bs-toggle="modal"
-                                            data-bs-target="#popup_bid">Login</a>
-                                    </li>
-                                    <li>
-                                        <span>/</span>
-                                    </li>
-                                    <li class="">
-                                        <a href="#" data-bs-toggle="modal"
-                                            data-bs-target="#popup_bid2">Register</a>
-                                    </li>
-                                </ul>
-                            </div>
+
                             <div class="flat-bt-top">
                                 <a class="sc-button" href="add-listing.html">
                                     <svg width="21" height="20" viewBox="0 0 21 20" fill="none"
@@ -193,11 +76,7 @@
                     <img class="lazyload" data-src="assets/images/logo/logo@2x.png"
                         src="assets/images/logo/logo%402x.png" alt="" width="197" height="48"></a></div>
             <div class="bottom-canvas">
-                <div class="login-box flex align-center">
-                    <i class="icon-autodeal-user fs-20"></i>
-                    <a href="#" data-bs-toggle="modal" data-bs-target="#popup_bid"
-                        class="fw-7 font-2">Login</a>
-                </div>
+
                 <div class="menu-outer"></div>
                 <div class="button-mobi-sell">
                     <a class="sc-button btn-icon center" href="add-listing.html">

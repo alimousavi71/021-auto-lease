@@ -6,7 +6,7 @@
 
 <link rel="stylesheet" href="{{ asset('assets/font-awesome/css/all.min.css') }}">
 <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-<link rel="stylesheet" href="{{ asset('assets/css/styles.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">
 
 <!-- Favicon and Touch Icons  -->
 <link rel="shortcut icon" href="{{ asset('assets/images/logo/Favicon.png') }}">
