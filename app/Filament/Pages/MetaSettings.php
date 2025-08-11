@@ -56,6 +56,8 @@ class MetaSettings extends Page implements HasForms
             'site_description' => $this->settingService->getSiteDescription(),
             'site_keywords' => $this->settingService->getSiteKeywords(),
             'site_preview_link' => $previewFile,
+            'slider_subtitle' => $this->settingService->getSliderSubtitle(),
+            'slider_title' => $this->settingService->getSliderTitle(),
             'listing_title' => $this->settingService->getListingTitle(),
             'service_title' => $this->settingService->getServiceTitle(),
             'service_description' => $this->settingService->getServiceDescription(),
@@ -133,6 +135,25 @@ class MetaSettings extends Page implements HasForms
                             ->uploadButtonPosition('left')
                             ->uploadProgressIndicatorPosition('left'),
                     ]),
+
+                Section::make('Homepage Slider')
+                    ->description('Configure the main slider content on your homepage')
+                    ->icon('heroicon-m-presentation-chart-line')
+                    ->schema([
+                        TextInput::make('slider_subtitle')
+                            ->label('Slider Subtitle')
+                            ->placeholder('Over 95,000 classified ads listing')
+                            ->helperText('Smaller text that appears above the main slider heading')
+                            ->maxLength(100)
+                            ->required(),
+
+                        TextInput::make('slider_title')
+                            ->label('Slider Main Title')
+                            ->placeholder('Find what are you looking for')
+                            ->helperText('Main heading text for the homepage slider')
+                            ->maxLength(100)
+                            ->required(),
+                    ])->columns(2),
 
                 Section::make('Page Titles & Headings')
                     ->description('Configure titles and headings for different sections of your website')
@@ -214,6 +235,9 @@ class MetaSettings extends Page implements HasForms
             }
         }
         $this->settingService->set(SettingKey::SITE_PREVIEW_LINK, $previewImageUrl);
+
+        $this->settingService->set(SettingKey::SLIDER_SUBTITLE, $data['slider_subtitle']);
+        $this->settingService->set(SettingKey::SLIDER_TITLE, $data['slider_title']);
 
         $this->settingService->set(SettingKey::LISTING_TITLE, $data['listing_title']);
         $this->settingService->set(SettingKey::SERVICE_TITLE, $data['service_title']);

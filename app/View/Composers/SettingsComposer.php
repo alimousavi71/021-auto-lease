@@ -21,6 +21,8 @@ class SettingsComposer
             'siteDescription' => $this->settingService->getSiteDescription(),
             'siteKeywords' => $this->settingService->getSiteKeywords(),
             'sitePreviewLink' => $this->settingService->getSitePreviewLink(),
+            'sliderSubtitle' => $this->settingService->getSliderSubtitle(),
+            'sliderTitle' => $this->settingService->getSliderTitle(),
             'socialLinks' => $this->settingService->getSocialLinks(),
             'listingTitle' => $this->settingService->getListingTitle(),
             'serviceTitle' => $this->settingService->getServiceTitle(),

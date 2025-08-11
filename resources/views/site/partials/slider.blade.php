@@ -7,11 +7,11 @@
                     <div class="heading center">
                         <div class="sub-title2 fs-20 fw-3 lh-25 text-color-1 wow fadeInUp"
                             data-wow-delay="0ms" data-wow-duration="1200ms">
-                            Over 95,000 classified ads listing
+                            {{ $sliderSubtitle }}
                         </div>
                         <h1 class="wow fadeInUp js-letters text-color-1" data-wow-delay="200ms"
                             data-wow-duration="1200ms">
-                            Find what are you looking for
+                            {{ $sliderTitle }}
                         </h1>
                     </div>
                 </div>

@@ -10,6 +10,10 @@ enum SettingKey: string
     case SITE_KEYWORDS = 'site_keywords';
     case SITE_PREVIEW_LINK = 'site_preview_link';
 
+    // Slider Section
+    case SLIDER_SUBTITLE = 'slider_subtitle';
+    case SLIDER_TITLE = 'slider_title';
+
     // Listing Section
     case LISTING_TITLE = 'listing_title';
 
@@ -44,6 +48,8 @@ enum SettingKey: string
             self::SITE_DESCRIPTION => 'Site Description',
             self::SITE_KEYWORDS => 'Site Keywords',
             self::SITE_PREVIEW_LINK => 'Site Preview Link',
+            self::SLIDER_SUBTITLE => 'Slider Subtitle',
+            self::SLIDER_TITLE => 'Slider Title',
             self::LISTING_TITLE => 'Listing Title',
             self::SERVICE_TITLE => 'Service Title',
             self::SERVICE_DESCRIPTION => 'Service Description',

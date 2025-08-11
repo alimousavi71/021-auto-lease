@@ -115,6 +115,16 @@ class CachedSettingService
         return $this->get(SettingKey::SITE_PREVIEW_LINK, '');
     }
 
+    public function getSliderSubtitle(): string
+    {
+        return $this->get(SettingKey::SLIDER_SUBTITLE, 'Over 95,000 classified ads listing');
+    }
+
+    public function getSliderTitle(): string
+    {
+        return $this->get(SettingKey::SLIDER_TITLE, 'Find what are you looking for');
+    }
+
     public function getSocialLinks(): array
     {
         return $this->get(SettingKey::SOCIAL_LINKS, []);
