@@ -69,12 +69,8 @@
                         <div class="footer-heading-mobie">
                             <h4>Contact Us</h4>
                         </div>
-                        <div class="tf-collapse-content">
+                                                <div class="tf-collapse-content">
                             <div class="contact-info">
-                                @php
-                                    $socialLinks = \App\Models\Setting::getSocialLinks();
-                                @endphp
-
                                 @if(isset($socialLinks['email']) && $socialLinks['email'])
                                 <p class="contact-item">
                                     <i class="fas fa-envelope"></i>
@@ -130,11 +126,8 @@
                 </div>
                 <div class="col-lg-8 col-md-12">
                     <div class="footer-bottom-right flex-six flex-wrap">
-                        <div class="title-bottom center">© 2024 {{ \App\Models\Setting::getSiteTitle() }}. All rights reserved</div>
+                        <div class="title-bottom center">© 2024 {{ $siteTitle }}. All rights reserved</div>
                         <div class="icon-social box-3 text-color-1">
-                            @php
-                                $socialLinks = \App\Models\Setting::getSocialLinks();
-                            @endphp
                             @if(isset($socialLinks['facebook']) && $socialLinks['facebook'])
                                 <a href="{{ $socialLinks['facebook'] }}" target="_blank"><i class="fab fa-facebook-f"></i></a>
                             @endif

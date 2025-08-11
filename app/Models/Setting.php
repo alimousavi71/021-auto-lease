@@ -78,4 +78,60 @@ class Setting extends Model
     {
         return static::getValue(SettingKey::SITE_DESCRIPTION, '');
     }
+
+    /**
+     * Helper method to get site keywords.
+     */
+    public static function getSiteKeywords(): string
+    {
+        return static::getValue(SettingKey::SITE_KEYWORDS, '');
+    }
+
+    /**
+     * Helper method to get site preview link.
+     */
+    public static function getSitePreviewLink(): string
+    {
+        return static::getValue(SettingKey::SITE_PREVIEW_LINK, '');
+    }
+
+    /**
+     * Helper method to get listing title.
+     */
+    public static function getListingTitle(): string
+    {
+        return static::getValue(SettingKey::LISTING_TITLE, 'Our Premium Vehicle Collection');
+    }
+
+    /**
+     * Helper method to get service title.
+     */
+    public static function getServiceTitle(): string
+    {
+        return static::getValue(SettingKey::SERVICE_TITLE, 'Our Services');
+    }
+
+    /**
+     * Helper method to get service description.
+     */
+    public static function getServiceDescription(): string
+    {
+        return static::getValue(SettingKey::SERVICE_DESCRIPTION, '');
+    }
+
+    /**
+     * Helper method to get testimonial title.
+     */
+    public static function getTestimonialTitle(): string
+    {
+        return static::getValue(SettingKey::TESTIMONIAL_TITLE, 'What Our Customers Say');
+    }
+
+    /**
+     * Helper method to get testimonial description.
+     */
+    public static function getTestimonialDescription(): string
+    {
+        return static::getValue(SettingKey::TESTIMONIAL_DESCRIPTION, '');
+    }
 }

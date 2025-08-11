@@ -4,6 +4,7 @@ namespace App\Filament\Pages;
 
 use App\Enums\SettingKey;
 use App\Models\Setting;
+use App\Services\CachedSettingService;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\TextInput;
@@ -29,9 +30,15 @@ class SocialSettings extends Page implements HasForms
 
     public ?array $data = [];
 
+    public function __construct(
+        private CachedSettingService $settingService
+    ) {
+        parent::__construct();
+    }
+
     public function mount(): void
     {
-        $socialLinks = Setting::getValue(SettingKey::SOCIAL_LINKS, []);
+        $socialLinks = $this->settingService->getSocialLinks();
         $this->form->fill($socialLinks);
     }
 
@@ -106,11 +113,11 @@ class SocialSettings extends Page implements HasForms
     {
         $data = $this->form->getState();
 
-        Setting::setValue(SettingKey::SOCIAL_LINKS, $data);
+        $this->settingService->set(SettingKey::SOCIAL_LINKS, $data);
 
         Notification::make()
             ->title('Social settings saved successfully!')
-            ->body('Your contact information and social media links have been updated.')
+            ->body('Your contact information and social media links have been updated. Cache refreshed.')
             ->success()
             ->send();
     }
