@@ -71,22 +71,41 @@
                         </div>
                         <div class="tf-collapse-content">
                             <div class="contact-info">
+                                @php
+                                    $socialLinks = \App\Models\Setting::getSocialLinks();
+                                @endphp
+
+                                @if(isset($socialLinks['email']) && $socialLinks['email'])
                                 <p class="contact-item">
                                     <i class="fas fa-envelope"></i>
-                                    <a href="mailto:info@novautousa.com">info@novautousa.com</a>
+                                    <a href="mailto:{{ $socialLinks['email'] }}">{{ $socialLinks['email'] }}</a>
                                 </p>
+                                @endif
+
+                                @if(isset($socialLinks['tel']) && $socialLinks['tel'])
                                 <p class="contact-item">
                                     <i class="fas fa-phone"></i>
-                                    <a href="tel:+18188733697">(818) 873-3697</a>
+                                    <a href="tel:{{ $socialLinks['tel'] }}">{{ $socialLinks['tel'] }}</a>
                                 </p>
+                                @endif
+
+                                @if(isset($socialLinks['address']) && $socialLinks['address'])
                                 <p class="contact-item">
                                     <i class="fas fa-map-marker-alt"></i>
-                                    <span>Los Angeles, CA</span>
+                                    <span>{{ $socialLinks['address'] }}</span>
                                 </p>
+                                @endif
+
                                 <div class="social-media">
-                                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
-                                    <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
-                                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                                    @if(isset($socialLinks['instagram']) && $socialLinks['instagram'])
+                                        <a href="{{ $socialLinks['instagram'] }}" class="social-link" target="_blank"><i class="fab fa-instagram"></i></a>
+                                    @endif
+                                    @if(isset($socialLinks['twitter']) && $socialLinks['twitter'])
+                                        <a href="{{ $socialLinks['twitter'] }}" class="social-link" target="_blank"><i class="fab fa-twitter"></i></a>
+                                    @endif
+                                    @if(isset($socialLinks['facebook']) && $socialLinks['facebook'])
+                                        <a href="{{ $socialLinks['facebook'] }}" class="social-link" target="_blank"><i class="fab fa-facebook"></i></a>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -111,13 +130,26 @@
                 </div>
                 <div class="col-lg-8 col-md-12">
                     <div class="footer-bottom-right flex-six flex-wrap">
-                        <div class="title-bottom center">© 2024 Auto Decar. All rights reserved</div>
+                        <div class="title-bottom center">© 2024 {{ \App\Models\Setting::getSiteTitle() }}. All rights reserved</div>
                         <div class="icon-social box-3 text-color-1">
-                            <a href="#"><i class="fab fa-facebook-f"></i></a>
-                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                            <a href="#"><i class="fab fa-twitter"></i></a>
-                            <a href="#"><i class="fab fa-instagram"></i></a>
-                            <a href="#"><i class="fab fa-youtube"></i></a>
+                            @php
+                                $socialLinks = \App\Models\Setting::getSocialLinks();
+                            @endphp
+                            @if(isset($socialLinks['facebook']) && $socialLinks['facebook'])
+                                <a href="{{ $socialLinks['facebook'] }}" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                            @endif
+                            @if(isset($socialLinks['linkedin']) && $socialLinks['linkedin'])
+                                <a href="{{ $socialLinks['linkedin'] }}" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                            @endif
+                            @if(isset($socialLinks['twitter']) && $socialLinks['twitter'])
+                                <a href="{{ $socialLinks['twitter'] }}" target="_blank"><i class="fab fa-twitter"></i></a>
+                            @endif
+                            @if(isset($socialLinks['instagram']) && $socialLinks['instagram'])
+                                <a href="{{ $socialLinks['instagram'] }}" target="_blank"><i class="fab fa-instagram"></i></a>
+                            @endif
+                            @if(isset($socialLinks['youtube']) && $socialLinks['youtube'])
+                                <a href="{{ $socialLinks['youtube'] }}" target="_blank"><i class="fab fa-youtube"></i></a>
+                            @endif
                         </div>
                     </div>
                 </div>
