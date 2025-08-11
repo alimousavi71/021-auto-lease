@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Car;
 use App\Models\Feature;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class CarController extends Controller
 {
@@ -89,7 +90,7 @@ class CarController extends Controller
         $cars = $query->orderBy('created_at', 'desc')->paginate(12);
         $features = Feature::active()->orderBy('name')->get();
 
-        // Get filter data for form population
+        // Get filter data for form population (cached)
         $filterData = $this->getFilterData();
 
         return view('site.cars.index', [
@@ -103,29 +104,31 @@ class CarController extends Controller
     }
 
     /**
-     * Get filter data for form population
+     * Get filter data for form population (cached)
      */
     private function getFilterData()
     {
-        $cars = Car::active()->get();
+        return Cache::remember('car_filter_data', 3600, function () {
+            $cars = Car::active()->get();
 
-        return [
-            'doors' => $cars->pluck('doors')->unique()->sort()->values(),
-            'fuel_types' => $cars->pluck('fuel_type')->unique()->sort()->values(),
-            'transmissions' => $cars->pluck('transmission')->unique()->sort()->values(),
-            'drive_types' => $cars->pluck('drive_type')->unique()->sort()->values(),
-            'colors' => $cars->pluck('color')->unique()->sort()->values(),
-            'seats' => $cars->pluck('seats')->unique()->sort()->values(),
-            'conditions' => $cars->pluck('condition')->unique()->sort()->values(),
-            'price_range' => [
-                'min' => $cars->min('monthly_payment'),
-                'max' => $cars->max('monthly_payment'),
-            ],
-            'year_range' => [
-                'min' => $cars->min('year'),
-                'max' => $cars->max('year'),
-            ],
-        ];
+            return [
+                'doors' => $cars->pluck('doors')->unique()->sort()->values(),
+                'fuel_types' => $cars->pluck('fuel_type')->unique()->sort()->values(),
+                'transmissions' => $cars->pluck('transmission')->unique()->sort()->values(),
+                'drive_types' => $cars->pluck('drive_type')->unique()->sort()->values(),
+                'colors' => $cars->pluck('color')->unique()->sort()->values(),
+                'seats' => $cars->pluck('seats')->unique()->sort()->values(),
+                'conditions' => $cars->pluck('condition')->unique()->sort()->values(),
+                'price_range' => [
+                    'min' => $cars->min('monthly_payment'),
+                    'max' => $cars->max('monthly_payment'),
+                ],
+                'year_range' => [
+                    'min' => $cars->min('year'),
+                    'max' => $cars->max('year'),
+                ],
+            ];
+        });
     }
 
     /**

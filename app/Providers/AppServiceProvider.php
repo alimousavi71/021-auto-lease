@@ -3,7 +3,9 @@
 namespace App\Providers;
 
 use App\Models\Car;
+use App\Models\Feature;
 use App\Observers\CarObserver;
+use App\Observers\FeatureObserver;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -22,5 +24,6 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Car::observe(CarObserver::class);
+        Feature::observe(FeatureObserver::class);
     }
 }

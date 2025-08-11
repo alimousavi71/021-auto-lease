@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Models\Car;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Vinkla\Hashids\Facades\Hashids;
 
@@ -24,6 +25,47 @@ class CarObserver
     public function created(Car $car): void
     {
         $car->update(['slug' => $this->generateSlug($car->name, $car->id)]);
+        $this->clearFilterCache();
+    }
+
+    /**
+     * Handle the Car "updated" event.
+     */
+    public function updated(Car $car): void
+    {
+        $this->clearFilterCache();
+    }
+
+    /**
+     * Handle the Car "deleted" event.
+     */
+    public function deleted(Car $car): void
+    {
+        $this->clearFilterCache();
+    }
+
+    /**
+     * Handle the Car "restored" event.
+     */
+    public function restored(Car $car): void
+    {
+        $this->clearFilterCache();
+    }
+
+    /**
+     * Handle the Car "force deleted" event.
+     */
+    public function forceDeleted(Car $car): void
+    {
+        $this->clearFilterCache();
+    }
+
+    /**
+     * Clear the filter cache when car data changes.
+     */
+    private function clearFilterCache(): void
+    {
+        Cache::forget('car_filter_data');
     }
 
     /**
