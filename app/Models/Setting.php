@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Enums\SettingKey;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class Setting extends Model
 {
@@ -51,7 +50,7 @@ class Setting extends Model
     public static function getAllSettings(): array
     {
         return static::all()
-            ->mapWithKeys(fn($setting) => [$setting->key->value => $setting->value])
+            ->mapWithKeys(fn ($setting) => [$setting->key->value => $setting->value])
             ->toArray();
     }
 

@@ -56,7 +56,7 @@ class TestimonialSettings extends Page implements HasForms
             ];
 
             // Handle existing avatar URLs - extract file path for the file upload component
-            if (!empty($testimonial['customer_avatar'])) {
+            if (! empty($testimonial['customer_avatar'])) {
                 $avatarUrl = $testimonial['customer_avatar'];
                 if (str_contains($avatarUrl, 'storage/testimonials/avatars/')) {
                     $processedTestimonial['customer_avatar'] = str_replace(asset('storage/'), '', $avatarUrl);
@@ -205,9 +205,9 @@ class TestimonialSettings extends Page implements HasForms
             ];
 
             // Handle avatar image upload
-            if (!empty($testimonial['customer_avatar'])) {
+            if (! empty($testimonial['customer_avatar'])) {
                 if (is_string($testimonial['customer_avatar'])) {
-                    $processedTestimonial['customer_avatar'] = asset('storage/' . $testimonial['customer_avatar']);
+                    $processedTestimonial['customer_avatar'] = asset('storage/'.$testimonial['customer_avatar']);
                 }
             }
 

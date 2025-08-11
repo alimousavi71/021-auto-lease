@@ -85,6 +85,6 @@ class SettingService
      */
     public function getByCategory(string $category): Collection
     {
-        return Setting::where('key', 'like', $category . '%')->get();
+        return Setting::where('key', 'like', $category.'%')->get();
     }
 }

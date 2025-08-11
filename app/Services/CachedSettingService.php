@@ -4,12 +4,13 @@ namespace App\Services;
 
 use App\Enums\SettingKey;
 use App\Models\Setting;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 
 class CachedSettingService
 {
     private const CACHE_KEY = 'app_settings';
+
     private const CACHE_TTL = 3600; // 1 hour
 
     private ?Collection $settings = null;
@@ -21,7 +22,7 @@ class CachedSettingService
     {
         if ($this->settings === null) {
             $this->settings = Cache::remember(self::CACHE_KEY, self::CACHE_TTL, function () {
-                return Setting::all()->keyBy(fn($setting) => $setting->key->value);
+                return Setting::all()->keyBy(fn ($setting) => $setting->key->value);
             });
         }
 
@@ -71,7 +72,7 @@ class CachedSettingService
     public function all(): array
     {
         return $this->getSettings()
-            ->mapWithKeys(fn($setting) => [$setting->key->value => $setting->value])
+            ->mapWithKeys(fn ($setting) => [$setting->key->value => $setting->value])
             ->toArray();
     }
 

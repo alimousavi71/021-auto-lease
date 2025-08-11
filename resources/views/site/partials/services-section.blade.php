@@ -38,19 +38,6 @@
                                     </div>
                                 </div>
                             @endforeach
-                        @else
-                            <!-- Default service if no services are set -->
-                            <div class="swiper-slide">
-                                <div class="tf-icon-box style-1">
-                                    <div class="icon">
-                                        <i class="fas fa-search" style="font-size: 60px; color: currentColor;"></i>
-                                    </div>
-                                    <div class="content">
-                                        <h3>Browse Inventory</h3>
-                                        <p>Find the ideal car for you and browse our affordable inventory.</p>
-                                    </div>
-                                </div>
-                            </div>
                         @endif
                     </div>
                 </div>

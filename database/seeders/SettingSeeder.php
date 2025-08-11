@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Enums\SettingKey;
 use App\Models\Setting;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class SettingSeeder extends Seeder
@@ -30,16 +29,16 @@ class SettingSeeder extends Seeder
             SettingKey::SERVICES->value => [
                 [
                     'service_title' => 'Long-term Leasing',
-                    'service_description' => 'Flexible long-term vehicle leasing options with competitive rates and comprehensive maintenance packages.'
+                    'service_description' => 'Flexible long-term vehicle leasing options with competitive rates and comprehensive maintenance packages.',
                 ],
                 [
                     'service_title' => 'Short-term Rental',
-                    'service_description' => 'Daily, weekly, and monthly rental options for all your temporary transportation needs.'
+                    'service_description' => 'Daily, weekly, and monthly rental options for all your temporary transportation needs.',
                 ],
                 [
                     'service_title' => 'Corporate Fleet',
-                    'service_description' => 'Customized fleet solutions for businesses with special rates and dedicated support.'
-                ]
+                    'service_description' => 'Customized fleet solutions for businesses with special rates and dedicated support.',
+                ],
             ],
 
             // Testimonial Section
@@ -50,14 +49,14 @@ class SettingSeeder extends Seeder
                     'comment' => 'Excellent service and amazing car selection. The leasing process was smooth and professional.',
                     'customer_name' => 'John Smith',
                     'customer_description' => 'Business Owner',
-                    'customer_avatar' => 'https://example.com/avatar1.jpg'
+                    'customer_avatar' => 'https://example.com/avatar1.jpg',
                 ],
                 [
                     'comment' => 'Great experience with their rental service. Clean cars and fair pricing.',
                     'customer_name' => 'Sarah Johnson',
                     'customer_description' => 'Marketing Manager',
-                    'customer_avatar' => 'https://example.com/avatar2.jpg'
-                ]
+                    'customer_avatar' => 'https://example.com/avatar2.jpg',
+                ],
             ],
 
             // Social Links & Contact
@@ -69,7 +68,7 @@ class SettingSeeder extends Seeder
                 'twitter' => 'https://twitter.com/autolease',
                 'instagram' => 'https://instagram.com/autolease',
                 'linkedin' => 'https://linkedin.com/company/autolease',
-                'youtube' => 'https://youtube.com/autolease'
+                'youtube' => 'https://youtube.com/autolease',
             ],
         ];
 

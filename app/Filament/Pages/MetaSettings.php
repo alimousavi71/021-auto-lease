@@ -78,7 +78,7 @@ class MetaSettings extends Page implements HasForms
                             ->helperText('This appears in browser tabs and search engine results')
                             ->maxLength(60)
                             ->live(onBlur: true)
-                            ->afterStateUpdated(fn($state, $set) => $set('site_title', $state))
+                            ->afterStateUpdated(fn ($state, $set) => $set('site_title', $state))
                             ->suffixAction(
                                 \Filament\Forms\Components\Actions\Action::make('preview')
                                     ->icon('heroicon-m-eye')
@@ -95,12 +95,12 @@ class MetaSettings extends Page implements HasForms
                             ->live(onBlur: true)
                             ->required(),
 
-                                                TextInput::make('site_keywords')
+                        TextInput::make('site_keywords')
                             ->label('Site Keywords')
                             ->placeholder('car lease, auto rental, vehicle leasing, car rental')
                             ->helperText('Comma-separated keywords for SEO (optional but helpful)')
                             ->maxLength(255),
-                                        ])->columns(2),
+                    ])->columns(2),
 
                 Section::make('Social Media Preview Image')
                     ->description('Upload an image that appears when your site is shared on social media')
@@ -196,7 +196,7 @@ class MetaSettings extends Page implements HasForms
         ];
     }
 
-            public function save(): void
+    public function save(): void
     {
         $data = $this->form->getState();
 
@@ -207,10 +207,10 @@ class MetaSettings extends Page implements HasForms
 
         // Handle file upload for preview image
         $previewImageUrl = '';
-        if (!empty($data['site_preview_link'])) {
+        if (! empty($data['site_preview_link'])) {
             // If it's a file upload, generate the full URL
             if (is_string($data['site_preview_link'])) {
-                $previewImageUrl = asset('storage/' . $data['site_preview_link']);
+                $previewImageUrl = asset('storage/'.$data['site_preview_link']);
             }
         }
         $this->settingService->set(SettingKey::SITE_PREVIEW_LINK, $previewImageUrl);

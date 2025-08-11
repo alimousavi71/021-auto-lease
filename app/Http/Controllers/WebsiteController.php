@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Services\CachedSettingService;
-use Illuminate\Http\Request;
 
 class WebsiteController extends Controller
 {
@@ -38,9 +37,15 @@ class WebsiteController extends Controller
      */
     public function faq()
     {
+        $categories = \App\Models\FaqCategory::where('is_active', true)
+            ->with(['activeFaqs'])
+            ->orderBy('order')
+            ->get();
+
         return view('site.faq', [
             'pageTitle' => 'Frequently Asked Questions',
             'pageDescription' => 'Find answers to commonly asked questions about our auto lease services, policies, and procedures.',
+            'categories' => $categories,
         ]);
     }
 }

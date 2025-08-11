@@ -39,7 +39,7 @@ enum SettingKey: string
      */
     public function label(): string
     {
-        return match($this) {
+        return match ($this) {
             self::SITE_TITLE => 'Site Title',
             self::SITE_DESCRIPTION => 'Site Description',
             self::SITE_KEYWORDS => 'Site Keywords',
