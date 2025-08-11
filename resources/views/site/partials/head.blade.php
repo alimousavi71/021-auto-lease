@@ -1,7 +1,7 @@
 <meta charset="utf-8">
-<title>{{ $siteTitle }}</title>
+<title>{{ isset($pageTitle) ? $pageTitle . ' - ' . $siteTitle : $siteTitle }}</title>
 
-<meta name="description" content="{{ $siteDescription }}">
+<meta name="description" content="{{ isset($pageDescription) ? $pageDescription : $siteDescription }}">
 @if($siteKeywords)
 <meta name="keywords" content="{{ $siteKeywords }}">
 @endif
@@ -10,16 +10,16 @@
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="{{ $siteTitle }}">
-<meta property="og:description" content="{{ $siteDescription }}">
+<meta property="og:title" content="{{ isset($pageTitle) ? $pageTitle . ' - ' . $siteTitle : $siteTitle }}">
+<meta property="og:description" content="{{ isset($pageDescription) ? $pageDescription : $siteDescription }}">
 @if($sitePreviewLink)
 <meta property="og:image" content="{{ $sitePreviewLink }}">
 @endif
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:title" content="{{ $siteTitle }}">
-<meta property="twitter:description" content="{{ $siteDescription }}">
+<meta property="twitter:title" content="{{ isset($pageTitle) ? $pageTitle . ' - ' . $siteTitle : $siteTitle }}">
+<meta property="twitter:description" content="{{ isset($pageDescription) ? $pageDescription : $siteDescription }}">
 @if($sitePreviewLink)
 <meta property="twitter:image" content="{{ $sitePreviewLink }}">
 @endif

@@ -30,14 +30,16 @@ class SocialSettings extends Page implements HasForms
 
     public ?array $data = [];
 
-    public function __construct(
-        private CachedSettingService $settingService
-    ) {
-        parent::__construct();
+    private CachedSettingService $settingService;
+
+    public function boot(): void
+    {
+        $this->settingService = app(CachedSettingService::class);
     }
 
     public function mount(): void
     {
+        $this->boot();
         $socialLinks = $this->settingService->getSocialLinks();
         $this->form->fill($socialLinks);
     }

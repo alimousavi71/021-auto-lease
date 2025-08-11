@@ -32,14 +32,16 @@ class MetaSettings extends Page implements HasForms
 
     public ?array $data = [];
 
-    public function __construct(
-        private CachedSettingService $settingService
-    ) {
-        parent::__construct();
+    private CachedSettingService $settingService;
+
+    public function boot(): void
+    {
+        $this->settingService = app(CachedSettingService::class);
     }
 
-        public function mount(): void
+    public function mount(): void
     {
+        $this->boot();
         // Handle existing preview image URL
         $previewLink = $this->settingService->getSitePreviewLink();
         $previewFile = '';
