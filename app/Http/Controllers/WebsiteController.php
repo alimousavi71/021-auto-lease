@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Car;
 use App\Services\CachedSettingService;
 
 class WebsiteController extends Controller
@@ -18,7 +19,15 @@ class WebsiteController extends Controller
      */
     public function index()
     {
-        return view('site.index');
+        $cars = Car::with(['features', 'images'])
+                   ->active()
+                   ->orderBy('created_at', 'desc')
+                   ->limit(12)
+                   ->get();
+
+        return view('site.index', [
+            'cars' => $cars,
+        ]);
     }
 
     /**

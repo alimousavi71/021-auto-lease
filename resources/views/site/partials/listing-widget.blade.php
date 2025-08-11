@@ -7,7 +7,7 @@
                     <h2 class="wow fadeInUpSmall" data-wow-delay="0.2s" data-wow-duration="1000ms">
                         Used Cars by Budget
                     </h2>
-                    <a href="blog-grid.html" class="tf-btn-arrow wow fadeInUpSmall" data-wow-delay="0.2s"
+                    <a href="{{ route('cars.index') }}" class="tf-btn-arrow wow fadeInUpSmall" data-wow-delay="0.2s"
                         data-wow-duration="1000ms">
                         View all<i class="icon-autodeal-btn-right"></i>
                     </a>
@@ -19,24 +19,31 @@
                         <div class="content-inner tab-content">
                             <!-- Bootstrap Grid Layout -->
                             <div class="row">
-                                @for ($i = 1; $i <= 12; $i++)
+                                @forelse ($cars as $car)
                                     <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
                                         <x-car-listing-card
-                                            :car-id="$i"
-                                            :title="'Car Model ' . $i"
-                                            :year="2024"
-                                            :dealer-price="442 + ($i * 50)"
-                                            :monthly-payment="352 + ($i * 25)"
-                                            :due-at-signing="2000 + ($i * 100)"
-                                            :term-months="36 + ($i % 12)"
-                                            :mileage="10000 + ($i * 1000)"
-                                            image-url="assets/images/car/car.jpg"
-                                            detail-url="listing-detail-v1.html"
-                                            whatsapp-number="1234567890"
-                                            :image-count="6"
-                                            :is-featured="true" />
+                                            :car-id="$car->id"
+                                            :title="$car->name"
+                                            :year="$car->year"
+                                            :dealer-price="$car->dealer_price"
+                                            :monthly-payment="$car->monthly_payment"
+                                            :due-at-signing="$car->due_at_signing"
+                                            :term-months="$car->term_months"
+                                            :mileage="$car->miles_per_year"
+                                            :image-url="$car->images->first()?->image_url ?? 'assets/images/car/car.jpg'"
+                                            :detail-url="route('cars.show', $car->slug)"
+                                            :whatsapp-number="1234567890"
+                                            :image-count="$car->images->count()"
+                                            :is-featured="$car->is_featured" />
                                     </div>
-                                @endfor
+                                @empty
+                                    <div class="col-12">
+                                        <div class="text-center py-5">
+                                            <h4>No cars available at the moment</h4>
+                                            <p>Please check back later for new listings.</p>
+                                        </div>
+                                    </div>
+                                @endforelse
                             </div>
                         </div>
                     </div>

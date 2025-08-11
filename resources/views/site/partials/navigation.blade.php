@@ -10,8 +10,10 @@
                         <div class="logo-box flex">
                             <div class="logo">
                                 <a href="/">
-                                    <svg width="200" height="40" viewBox="0 0 200 40" xmlns="http://www.w3.org/2000/svg">
-                                        <text x="10" y="28" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#ffffff">
+                                    <svg width="200" height="40" viewBox="0 0 200 40"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <text x="10" y="28" font-family="Arial, sans-serif" font-size="24"
+                                            font-weight="bold" fill="#ffffff">
                                             021Auto
                                         </text>
                                     </svg>
@@ -24,11 +26,11 @@
                             <nav class="main-menu show navbar-expand-md">
                                 <div class="navbar-collapse collapse clearfix" id="navbarSupportedContent">
                                     <ul class="navigation clearfix">
-                                        <li class="current"><a href="/">Home</a></li>
-                                        <li><a href="/deals">Deals</a></li>
-                                        <li><a href="/about">About</a></li>
-                                        <li><a href="/faq">FAQ</a></li>
-                                        <li><a href="/testimonial">Testimonial</a></li>
+                                        <li class="current"><a href="{{ route('site.index') }}">Home</a></li>
+                                        <li><a href="{{ route('cars.index') }}">Deals</a></li>
+                                        <li><a href="{{ route('site.about') }}">About</a></li>
+                                        <li><a href="{{ route('site.faq') }}">FAQ</a></li>
+                                        <li><a href="{{ route('site.index') }}/#testimonial">Testimonial</a></li>
                                     </ul>
                                 </div>
                             </nav>
@@ -68,7 +70,8 @@
             <div class="nav-logo">
                 <a href="/">
                     <svg width="200" height="40" viewBox="0 0 200 40" xmlns="http://www.w3.org/2000/svg">
-                        <text x="10" y="28" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#000000">
+                        <text x="10" y="28" font-family="Arial, sans-serif" font-size="24" font-weight="bold"
+                            fill="#000000">
                             021Auto
                         </text>
                     </svg>

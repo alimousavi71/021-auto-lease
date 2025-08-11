@@ -43,6 +43,15 @@
     </div>
 
     <div class="content">
+        <!-- Car Name Section -->
+        <div class="car-name-section">
+            <h3 class="car-title">
+                <a href="{{ $detailUrl }}">
+                    {{ $title }}
+                </a>
+            </h3>
+        </div>
+
         <div class="financial-info">
             <div class="info-row flex justify-space align-center">
                 <span class="label">Dealer Price:</span>

@@ -61,6 +61,29 @@
     color: #9aa0a6;
 }
 
+/* Car Name Section Styling */
+.car-name-section {
+    margin-bottom: 1rem;
+    padding-bottom: 10px;
+}
+
+.car-title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.car-title a {
+    color: #2c3e50;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.car-title a:hover {
+    color: #ff7101;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .financial-info {
@@ -83,6 +106,10 @@
 
     .financial-info .value.text-color-3 {
         font-size: 1rem;
+    }
+
+    .car-title {
+        font-size: 1.1rem;
     }
 }
 
