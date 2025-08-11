@@ -27,7 +27,7 @@ class Feature extends Model
     public function cars(): BelongsToMany
     {
         return $this->belongsToMany(Car::class, 'car_feature')
-                    ->withTimestamps();
+            ->withTimestamps();
     }
 
     /**

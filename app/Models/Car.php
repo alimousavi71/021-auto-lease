@@ -13,6 +13,7 @@ class Car extends Model
 
     protected $fillable = [
         'name',
+        'slug',
         'description',
         'condition',
         'stock_number',
@@ -60,7 +61,7 @@ class Car extends Model
     public function features(): BelongsToMany
     {
         return $this->belongsToMany(Feature::class, 'car_feature')
-                    ->withTimestamps();
+            ->withTimestamps();
     }
 
     /**
@@ -93,5 +94,21 @@ class Car extends Model
     public function scopeFeatured($query)
     {
         return $query->where('is_featured', true);
+    }
+
+    /**
+     * Find car by slug.
+     */
+    public static function findBySlug($slug)
+    {
+        return static::where('slug', $slug)->first();
+    }
+
+    /**
+     * Get the route key for the model.
+     */
+    public function getRouteKeyName()
+    {
+        return 'slug';
     }
 }
