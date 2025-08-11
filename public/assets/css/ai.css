@@ -1,0 +1,341 @@
+/* Financial Info Section - Minimal & Clean Design */
+.financial-info {
+    padding: 1.5rem;
+    background: #fafbfc;
+    border-radius: 12px;
+    border: 1px solid #e8eaed;
+    margin-bottom: 1.25rem;
+    transition: all 0.3s ease;
+}
+
+.financial-info:hover {
+    background: #f8f9fa;
+    border-color: #dadce0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.financial-info .info-row {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #f1f3f4;
+    min-height: 2.5rem;
+    align-items: center;
+}
+
+.financial-info .info-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.financial-info .info-row:first-child {
+    padding-top: 0;
+}
+
+.financial-info .label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #5f6368;
+    letter-spacing: 0.025em;
+    flex: 1;
+}
+
+.financial-info .value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #202124;
+    text-align: right;
+    letter-spacing: -0.01em;
+}
+
+.financial-info .value.strikethrough {
+    text-decoration: line-through;
+    color: #9aa0a6;
+    font-weight: 400;
+}
+
+.financial-info .value.text-color-3 {
+    color: #1a73e8;
+    font-size: 1.1rem;
+}
+
+.financial-info .value.text-muted {
+    color: #9aa0a6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .financial-info {
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+    }
+
+    .financial-info .info-row {
+        padding: 0.6rem 0;
+        min-height: 2.25rem;
+    }
+
+    .financial-info .label {
+        font-size: 0.8rem;
+    }
+
+    .financial-info .value {
+        font-size: 0.9rem;
+    }
+
+    .financial-info .value.text-color-3 {
+        font-size: 1rem;
+    }
+}
+
+/* Action Buttons - Following btn-button styles from styles.css */
+.action-buttons {
+    margin-top: 1.5rem;
+    gap: 0.875rem !important;
+    display: flex;
+    flex-direction: row;
+}
+
+.view-car-btn,
+.whatsapp-btn {
+    padding: 14px 26.5px;
+    border: 1px solid #ff7101;
+    border-radius: 14px;
+    color: #ff7101;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    gap: 9px;
+}
+
+.view-car-btn:hover,
+.whatsapp-btn:hover {
+    background-color: #ff7101;
+    color: #ffffff !important;
+}
+
+.view-car-btn:hover span,
+.view-car-btn:hover i,
+.whatsapp-btn:hover span,
+.whatsapp-btn:hover i {
+    color: #ffffff !important;
+}
+
+/* Override for Primary Button (View Car) */
+.view-car-btn.btn-primary {
+    border-color: #ff7101;
+    color: #ff7101;
+    background: transparent;
+}
+
+.view-car-btn.btn-primary:hover {
+    background-color: #ff7101;
+    color: #ffffff !important;
+}
+
+/* Override for WhatsApp Button */
+.whatsapp-btn.btn-whatsapp {
+    border-color: #25d366;
+    color: #25d366;
+    background: transparent;
+}
+
+.whatsapp-btn.btn-whatsapp:hover {
+    background-color: #25d366;
+    color: #ffffff !important;
+}
+
+/* Button Icons */
+.view-car-btn i,
+.whatsapp-btn i {
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+/* Button Text */
+.view-car-btn span,
+.whatsapp-btn span {
+    transition: all 0.3s ease;
+}
+
+/* Responsive Button Design */
+@media (max-width: 768px) {
+    .action-buttons {
+        flex-direction: column;
+        gap: 0.875rem !important;
+        margin-top: 1.25rem;
+    }
+
+    .view-car-btn,
+    .whatsapp-btn {
+        width: 100%;
+        flex: none;
+        padding: 14px 26.5px;
+        font-size: 16px;
+    }
+
+    .view-car-btn i,
+    .whatsapp-btn i {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .action-buttons {
+        gap: 0.75rem !important;
+    }
+
+    .view-car-btn,
+    .whatsapp-btn {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+
+    .view-car-btn i,
+    .whatsapp-btn i {
+        font-size: 11px;
+    }
+}
+
+/* Remove img-style hover effects for clean minimal design */
+.hover-img:hover img,
+.hover-img .img-style img {
+    -webkit-transform: none !important;
+    transform: none !important;
+    -webkit-transition: none !important;
+    transition: none !important;
+}
+
+.pagi2 .swiper-pagination2:hover .img-style::before,
+.swiper-button-next2:hover .img-style::before,
+.swiper-button-prev2:hover .img-style::before,
+.hv-one:hover .img-style::before {
+    opacity: 0 !important;
+}
+
+.hv-one2:hover .img-style2::before {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+/* Ensure img-style images remain static */
+.img-style img {
+    transition: none !important;
+    transform: none !important;
+}
+
+.img-style::before {
+    display: none !important;
+}
+
+/* Footer Contact Info Styling */
+.contact-info .contact-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    color: #ffffff;
+}
+
+.contact-info .contact-item i {
+    margin-right: 0.75rem;
+    width: 20px;
+    color: #ff7101;
+    font-size: 16px;
+}
+
+.contact-info .contact-item a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-info .contact-item a:hover {
+    color: #ff7101;
+}
+
+.contact-info .social-media {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 1rem;
+}
+
+.contact-info .social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 18px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.contact-info .social-link:hover {
+    background-color: #ff7101;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Footer Logo SVG Styling */
+.logo-footer svg {
+    transition: all 0.3s ease;
+}
+
+.logo-footer a:hover svg text {
+    fill: #ff7101;
+}
+
+.logo-footer svg text {
+    transition: fill 0.3s ease;
+}
+
+/* Responsive SVG Logo */
+@media (max-width: 768px) {
+    .logo-footer svg {
+        width: 160px;
+        height: 32px;
+    }
+
+    .logo-footer svg text {
+        font-size: 20px;
+        y: 23;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-footer svg {
+        width: 140px;
+        height: 28px;
+    }
+
+    .logo-footer svg text {
+        font-size: 18px;
+        y: 21;
+    }
+}
+
+/* Clickable image styling */
+.img-style a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.img-style a:hover {
+    opacity: 0.95;
+}
+
+.img-style a img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
