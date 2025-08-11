@@ -15,33 +15,72 @@ class CarController extends Controller
     {
         $query = Car::with(['features', 'images'])->active();
 
-        // Filter by year
-        if ($request->has('year')) {
-            $query->where('year', $request->year);
+        // Filter by doors
+        if ($request->filled('doors')) {
+            $query->where('doors', $request->doors);
         }
 
         // Filter by fuel type
-        if ($request->has('fuel_type')) {
+        if ($request->filled('fuel_type')) {
             $query->where('fuel_type', $request->fuel_type);
         }
 
         // Filter by transmission
-        if ($request->has('transmission')) {
+        if ($request->filled('transmission')) {
             $query->where('transmission', $request->transmission);
         }
 
-        // Filter by price range
-        if ($request->has('min_price')) {
+        // Filter by drive type
+        if ($request->filled('drive_type')) {
+            $query->where('drive_type', $request->drive_type);
+        }
+
+        // Filter by cylinders
+        if ($request->filled('cylinders')) {
+            $query->where('cylinders', $request->cylinders);
+        }
+
+        // Filter by engine size
+        if ($request->filled('engine_size')) {
+            $query->where('engine_size', $request->engine_size);
+        }
+
+        // Filter by color
+        if ($request->filled('color')) {
+            $query->where('color', $request->color);
+        }
+
+        // Filter by condition
+        if ($request->filled('condition')) {
+            $query->where('condition', $request->condition);
+        }
+
+        // Filter by price range (monthly payment)
+        if ($request->filled('min_price')) {
             $query->where('monthly_payment', '>=', $request->min_price);
         }
 
-        if ($request->has('max_price')) {
+        if ($request->filled('max_price')) {
             $query->where('monthly_payment', '<=', $request->max_price);
         }
 
+        // Filter by year range
+        if ($request->filled('min_year')) {
+            $query->where('year', '>=', $request->min_year);
+        }
+
+        if ($request->filled('max_year')) {
+            $query->where('year', '<=', $request->max_year);
+        }
+
+        // Filter by seats
+        if ($request->filled('seats')) {
+            $query->where('seats', $request->seats);
+        }
+
         // Filter by features
-        if ($request->has('features')) {
-            $featureIds = explode(',', $request->features);
+        if ($request->filled('features')) {
+            $featureIds = is_array($request->features) ? $request->features : [$request->features];
             $query->whereHas('features', function ($q) use ($featureIds) {
                 $q->whereIn('features.id', $featureIds);
             });
@@ -50,12 +89,43 @@ class CarController extends Controller
         $cars = $query->orderBy('created_at', 'desc')->paginate(12);
         $features = Feature::active()->orderBy('name')->get();
 
+        // Get filter data for form population
+        $filterData = $this->getFilterData();
+
         return view('site.cars.index', [
             'cars' => $cars,
             'features' => $features,
+            'filterData' => $filterData,
+            'request' => $request,
             'pageTitle' => 'Our Vehicle Inventory',
             'pageDescription' => 'Browse our selection of quality vehicles available for lease.',
         ]);
+    }
+
+    /**
+     * Get filter data for form population
+     */
+    private function getFilterData()
+    {
+        $cars = Car::active()->get();
+
+        return [
+            'doors' => $cars->pluck('doors')->unique()->sort()->values(),
+            'fuel_types' => $cars->pluck('fuel_type')->unique()->sort()->values(),
+            'transmissions' => $cars->pluck('transmission')->unique()->sort()->values(),
+            'drive_types' => $cars->pluck('drive_type')->unique()->sort()->values(),
+            'colors' => $cars->pluck('color')->unique()->sort()->values(),
+            'seats' => $cars->pluck('seats')->unique()->sort()->values(),
+            'conditions' => $cars->pluck('condition')->unique()->sort()->values(),
+            'price_range' => [
+                'min' => $cars->min('monthly_payment'),
+                'max' => $cars->max('monthly_payment'),
+            ],
+            'year_range' => [
+                'min' => $cars->min('year'),
+                'max' => $cars->max('year'),
+            ],
+        ];
     }
 
     /**
@@ -64,29 +134,29 @@ class CarController extends Controller
     public function show($slug)
     {
         $car = Car::with(['features', 'images'])
-                  ->where('slug', $slug)
-                  ->active()
-                  ->firstOrFail();
+            ->where('slug', $slug)
+            ->active()
+            ->firstOrFail();
 
         // Get related cars (same fuel type or similar price range)
         $relatedCars = Car::with(['features', 'images'])
-                          ->where('id', '!=', $car->id)
-                          ->where(function ($query) use ($car) {
-                              $query->where('fuel_type', $car->fuel_type)
-                                    ->orWhereBetween('monthly_payment', [
-                                        $car->monthly_payment * 0.8,
-                                        $car->monthly_payment * 1.2
-                                    ]);
-                          })
-                          ->active()
-                          ->limit(6)
-                          ->get();
+            ->where('id', '!=', $car->id)
+            ->where(function ($query) use ($car) {
+                $query->where('fuel_type', $car->fuel_type)
+                    ->orWhereBetween('monthly_payment', [
+                        $car->monthly_payment * 0.8,
+                        $car->monthly_payment * 1.2,
+                    ]);
+            })
+            ->active()
+            ->limit(6)
+            ->get();
 
         return view('site.cars.show', [
             'car' => $car,
             'relatedCars' => $relatedCars,
             'pageTitle' => $car->name,
-            'pageDescription' => $car->description ?? 'View details for ' . $car->name,
+            'pageDescription' => $car->description ?? 'View details for '.$car->name,
         ]);
     }
 }

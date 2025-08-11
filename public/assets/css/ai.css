@@ -101,7 +101,7 @@
     }
 
     .financial-info .value {
-        font-size: 0.9rem;
+        font-size: 0.85rem;
     }
 
     .financial-info .value.text-color-3 {
@@ -113,256 +113,250 @@
     }
 }
 
-/* Action Buttons - Following btn-button styles from styles.css */
+/* Action Buttons Styling */
 .action-buttons {
-    margin-top: 1.5rem;
-    gap: 0.875rem !important;
     display: flex;
-    flex-direction: row;
+    gap: 0.75rem;
+    margin-top: 1rem;
 }
 
 .view-car-btn,
 .whatsapp-btn {
-    padding: 14px 26.5px;
-    border: 1px solid #ff7101;
-    border-radius: 14px;
-    color: #ff7101;
-    display: inline-flex;
+    flex: 1;
+    display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px;
-    flex: 1;
-    text-align: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
     text-decoration: none;
     transition: all 0.3s ease;
-    gap: 9px;
+    border: none;
+    cursor: pointer;
 }
 
 .view-car-btn:hover,
 .whatsapp-btn:hover {
-    background-color: #ff7101;
-    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .view-car-btn:hover span,
-.view-car-btn:hover i,
-.whatsapp-btn:hover span,
-.whatsapp-btn:hover i {
-    color: #ffffff !important;
+.whatsapp-btn:hover span {
+    transform: translateX(2px);
 }
 
-/* Override for Primary Button (View Car) */
 .view-car-btn.btn-primary {
-    border-color: #ff7101;
-    color: #ff7101;
-    background: transparent;
+    background: #1a73e8;
+    color: white;
 }
 
 .view-car-btn.btn-primary:hover {
-    background-color: #ff7101;
-    color: #ffffff !important;
+    background: #1557b0;
 }
 
-/* Override for WhatsApp Button */
 .whatsapp-btn.btn-whatsapp {
-    border-color: #25d366;
-    color: #25d366;
-    background: transparent;
+    background: #25d366;
+    color: white;
 }
 
 .whatsapp-btn.btn-whatsapp:hover {
-    background-color: #25d366;
-    color: #ffffff !important;
+    background: #1ea952;
 }
 
-/* Button Icons */
 .view-car-btn i,
 .whatsapp-btn i {
-    font-size: 12px;
-    transition: all 0.3s ease;
+    font-size: 0.875rem;
+    transition: transform 0.3s ease;
 }
 
-/* Button Text */
 .view-car-btn span,
 .whatsapp-btn span {
-    transition: all 0.3s ease;
+    transition: transform 0.3s ease;
 }
 
-/* Responsive Button Design */
 @media (max-width: 768px) {
     .action-buttons {
         flex-direction: column;
-        gap: 0.875rem !important;
-        margin-top: 1.25rem;
+        gap: 0.5rem;
     }
 
     .view-car-btn,
     .whatsapp-btn {
-        width: 100%;
-        flex: none;
-        padding: 14px 26.5px;
-        font-size: 16px;
+        padding: 0.625rem 0.875rem;
+        font-size: 0.8rem;
     }
 
     .view-car-btn i,
     .whatsapp-btn i {
-        font-size: 12px;
+        font-size: 0.8rem;
     }
 }
 
 @media (max-width: 480px) {
     .action-buttons {
-        gap: 0.75rem !important;
+        margin-top: 0.75rem;
     }
 
     .view-car-btn,
     .whatsapp-btn {
-        padding: 12px 20px;
-        font-size: 14px;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.75rem;
     }
 
     .view-car-btn i,
     .whatsapp-btn i {
-        font-size: 11px;
+        font-size: 0.75rem;
     }
 }
 
-/* Remove img-style hover effects for clean minimal design */
+/* Hover Effects */
 .hover-img:hover img,
-.hover-img .img-style img {
-    -webkit-transform: none !important;
-    transform: none !important;
-    -webkit-transition: none !important;
-    transition: none !important;
+.hover-img:hover .img-style::before {
+    transform: scale(1.05);
 }
 
 .pagi2 .swiper-pagination2:hover .img-style::before,
-.swiper-button-next2:hover .img-style::before,
-.swiper-button-prev2:hover .img-style::before,
-.hv-one:hover .img-style::before {
-    opacity: 0 !important;
+.pagi2 .swiper-pagination2:hover .img-style2::before {
+    transform: scale(1.05);
 }
 
 .hv-one2:hover .img-style2::before {
-    opacity: 0 !important;
-    visibility: hidden !important;
+    transform: scale(1.05);
 }
 
-/* Ensure img-style images remain static */
 .img-style img {
-    transition: none !important;
-    transform: none !important;
+    transition: transform 0.3s ease;
 }
 
 .img-style::before {
-    display: none !important;
+    transition: transform 0.3s ease;
 }
 
-/* Footer Contact Info Styling */
+/* Contact Info Styling */
 .contact-info .contact-item {
     display: flex;
     align-items: center;
+    gap: 0.75rem;
     margin-bottom: 1rem;
-    color: #ffffff;
 }
 
 .contact-info .contact-item i {
-    margin-right: 0.75rem;
-    width: 20px;
-    color: #ff7101;
-    font-size: 16px;
+    font-size: 1.25rem;
+    color: #1a73e8;
+    width: 1.5rem;
+    text-align: center;
 }
 
 .contact-info .contact-item a {
-    color: #ffffff;
+    color: #202124;
     text-decoration: none;
     transition: color 0.3s ease;
 }
 
 .contact-info .contact-item a:hover {
-    color: #ff7101;
+    color: #1a73e8;
 }
 
 .contact-info .social-media {
-    margin-top: 1.5rem;
     display: flex;
-    gap: 1rem;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
 }
 
 .contact-info .social-link {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    background-color: rgba(255, 255, 255, 0.1);
+    width: 2.5rem;
+    height: 2.5rem;
     border-radius: 50%;
-    color: #ffffff;
-    font-size: 18px;
+    background: #f8f9fa;
+    color: #5f6368;
     text-decoration: none;
     transition: all 0.3s ease;
+    border: 1px solid #e8eaed;
 }
 
 .contact-info .social-link:hover {
-    background-color: #ff7101;
-    color: #ffffff;
+    background: #1a73e8;
+    color: white;
     transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
 }
 
-/* Footer Logo SVG Styling */
+/* Logo Footer Styling */
 .logo-footer svg {
     transition: all 0.3s ease;
 }
 
 .logo-footer a:hover svg text {
-    fill: #ff7101;
+    fill: #1a73e8;
 }
 
 .logo-footer svg text {
     transition: fill 0.3s ease;
 }
 
-/* Responsive SVG Logo */
 @media (max-width: 768px) {
     .logo-footer svg {
-        width: 160px;
-        height: 32px;
+        width: 120px;
+        height: auto;
     }
 
     .logo-footer svg text {
-        font-size: 20px;
-        y: 23;
+        font-size: 14px;
     }
 }
 
 @media (max-width: 480px) {
     .logo-footer svg {
-        width: 140px;
-        height: 28px;
+        width: 100px;
+        height: auto;
     }
 
     .logo-footer svg text {
-        font-size: 18px;
-        y: 21;
+        font-size: 12px;
     }
 }
 
-/* Clickable image styling */
+/* Image Style Enhancements */
 .img-style a {
     display: block;
-    width: 100%;
-    height: 100%;
-    cursor: pointer;
-    transition: opacity 0.2s ease;
+    overflow: hidden;
+    border-radius: 8px;
+    transition: all 0.3s ease;
 }
 
 .img-style a:hover {
-    opacity: 0.95;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
 .img-style a img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+    transition: transform 0.3s ease;
+}
+
+/* 3-Column Grid Layout for Car Listings */
+.list-car-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* Responsive Grid Adjustments */
+@media (max-width: 1200px) {
+    .list-car-grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .list-car-grid-3 {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 20px;
+    }
 }

@@ -28,88 +28,51 @@
                         <div class="content-tab style2">
                             <div class="content-inner tab-content">
                                 <div class="form-sl">
-                                    <form method="post">
+                                    <form method="GET" action="{{ route('cars.index') }}">
                                         <div class="wd-find-select flex">
                                             <div class="inner-group">
                                                 <div class="form-group-1">
 
                                                     <div class="group-select">
-                                                        <div class="nice-select" tabindex="0"><span
-                                                                class="current">Make</span>
-                                                            <ul class="list">
-                                                                <li data-value class="option selected">Make
-                                                                </li>
-                                                                <li data-value="Audi" class="option">Audi</li>
-                                                                <li data-value="BMW" class="option">BMW</li>
-                                                                <li data-value="Dongfeng" class="option">
-                                                                    Dongfeng
-                                                                </li>
-                                                                <li data-value="Ford" class="option">Ford</li>
-                                                                <li data-value="Foton" class="option">Foton
-                                                                </li>
-                                                                <li data-value="Isuzu" class="option">Isuzu</li>
-                                                            </ul>
-                                                        </div>
+                                                        <select name="doors" class="nice-select">
+                                                            <option value="">Doors</option>
+                                                            @foreach($filterData['doors'] as $door)
+                                                                <option value="{{ $door }}" {{ $request->doors == $door ? 'selected' : '' }}>{{ $door }}</option>
+                                                            @endforeach
+                                                        </select>
                                                     </div>
                                                 </div>
                                                 <div class="form-group-1">
 
                                                     <div class="group-select">
-                                                        <div class="nice-select" tabindex="0"><span
-                                                                class="current">Model</span>
-                                                            <ul class="list">
-                                                                <li data-value class="option selected">Model
-                                                                </li>
-                                                                <li data-value="A4" class="option">A4</li>
-                                                                <li data-value="Almera" class="option">Almera
-                                                                </li>
-                                                                <li data-value="Bellett" class="option">Bellett
-                                                                </li>
-                                                                <li data-value="C-Class" class="option"> C-Class
-                                                                </li>
-                                                                <li data-value="Camry" class="option">Camry</li>
-                                                                <li data-value="Carnival" class="option">
-                                                                    Carnival</li>
-                                                                <li data-value="Territory" class="option">
-                                                                    Territory</li>
-                                                            </ul>
-                                                        </div>
+                                                        <select name="fuel_type" class="nice-select">
+                                                            <option value="">Fuel Type</option>
+                                                            @foreach($filterData['fuel_types'] as $fuelType)
+                                                                <option value="{{ $fuelType }}" {{ $request->fuel_type == $fuelType ? 'selected' : '' }}>{{ $fuelType }}</option>
+                                                            @endforeach
+                                                        </select>
                                                     </div>
                                                 </div>
                                                 <div class="form-group-1">
 
                                                     <div class="group-select">
-                                                        <div class="nice-select" tabindex="0"><span
-                                                                class="current">Door</span>
-                                                            <ul class="list">
-                                                                <li data-value class="option selected">Door</li>
-                                                                <li data-value="2" class="option">2</li>
-                                                                <li data-value="4" class="option">4</li>
-                                                                <li data-value="6" class="option ">6</li>
-                                                                <li data-value="8" class="option">8</li>
-                                                            </ul>
-                                                        </div>
+                                                        <select name="transmission" class="nice-select">
+                                                            <option value="">Transmission</option>
+                                                            @foreach($filterData['transmissions'] as $transmission)
+                                                                <option value="{{ $transmission }}" {{ $request->transmission == $transmission ? 'selected' : '' }}>{{ $transmission }}</option>
+                                                            @endforeach
+                                                        </select>
                                                     </div>
                                                 </div>
                                                 <div class="form-group-1">
 
                                                     <div class="group-select">
-                                                        <div class="nice-select" tabindex="0"><span
-                                                                class="current">Body</span>
-                                                            <ul class="list">
-                                                                <li data-value class="option selected">Body
-                                                                </li>
-                                                                <li data-value="Convertible" class="option">
-                                                                    Convertible</li>
-                                                                <li data-value="Coupe" class="option">Coupe</li>
-                                                                <li data-value="Crossover" class="option ">
-                                                                    Crossover</li>
-                                                                <li data-value="Hatchback" class="option">
-                                                                    Hatchback</li>
-                                                                <li data-value="Crossover" class="option ">
-                                                                    Minivan</li>
-                                                            </ul>
-                                                        </div>
+                                                        <select name="condition" class="nice-select">
+                                                            <option value="">Condition</option>
+                                                            @foreach($filterData['conditions'] as $condition)
+                                                                <option value="{{ $condition }}" {{ $request->condition == $condition ? 'selected' : '' }}>{{ $condition }}</option>
+                                                            @endforeach
+                                                        </select>
                                                     </div>
                                                 </div>
                                             </div>
@@ -124,91 +87,57 @@
                                                 </a>
                                             </div>
                                             <div class="button-search sc-btn-top">
-                                                <a class="sc-button" href="#">
+                                                <button type="submit" class="sc-button">
                                                     <span>Find cars</span>
                                                     <i class="far fa-search text-color-1"></i>
-                                                </a>
+                                                </button>
                                             </div>
                                         </div>
                                         <div class="wd-find-select wd-search-form ">
                                             <div class="box1 grid-4">
                                                 <div class="form-group wg-box3">
                                                     <div class="group-select">
-                                                        <div class="nice-select" tabindex="0">
-                                                            <span class="current">Fuel type</span>
-                                                            <ul class="list">
-                                                                <li data-value class="option selected">Fuel type
-                                                                </li>
-                                                                <li data-value="1" class="option">Fuel type</li>
-                                                                <li data-value="2" class="option">Fuel type</li>
-                                                                <li data-value="3" class="option">Fuel type</li>
-                                                                <li data-value="4" class="option">Fuel type</li>
-                                                                <li data-value="5" class="option">Fuel type</li>
-                                                            </ul>
-                                                        </div>
+                                                        <select name="color" class="nice-select">
+                                                            <option value="">Color</option>
+                                                            @foreach($filterData['colors'] as $color)
+                                                                <option value="{{ $color }}" {{ $request->color == $color ? 'selected' : '' }}>{{ $color }}</option>
+                                                            @endforeach
+                                                        </select>
                                                     </div>
                                                 </div>
                                                 <div class="form-group wg-box3">
                                                     <div class="group-select">
-                                                        <div class="nice-select" tabindex="0">
-                                                            <span class="current">Transmission</span>
-                                                            <ul class="list">
-                                                                <li data-value class="option selected">
-                                                                    Transmission</li>
-                                                                <li data-value="1" class="option">Transmission
-                                                                </li>
-                                                                <li data-value="2" class="option">Transmission
-                                                                </li>
-                                                                <li data-value="3" class="option">Transmission
-                                                                </li>
-                                                                <li data-value="4" class="option">Transmission
-                                                                </li>
-                                                                <li data-value="5" class="option">Transmission
-                                                                </li>
-                                                            </ul>
-                                                        </div>
+                                                        <select name="seats" class="nice-select">
+                                                            <option value="">Seats</option>
+                                                            @foreach($filterData['seats'] as $seat)
+                                                                <option value="{{ $seat }}" {{ $request->seats == $seat ? 'selected' : '' }}>{{ $seat }}</option>
+                                                            @endforeach
+                                                        </select>
                                                     </div>
                                                 </div>
                                                 <div class="form-group wg-box3">
                                                     <div class="group-select">
-                                                        <div class="nice-select" tabindex="0">
-                                                            <span class="current">Driver type</span>
-                                                            <ul class="list">
-                                                                <li data-value class="option selected">Driver
-                                                                    type</li>
-                                                                <li data-value="1" class="option">Driver type
-                                                                </li>
-                                                                <li data-value="2" class="option">Driver type
-                                                                </li>
-                                                                <li data-value="3" class="option">Driver type
-                                                                </li>
-                                                                <li data-value="4" class="option">Driver type
-                                                                </li>
-                                                                <li data-value="5" class="option">Driver type
-                                                                </li>
-                                                            </ul>
-                                                        </div>
+                                                        <select name="drive_type" class="nice-select">
+                                                            <option value="">Drive type</option>
+                                                            @foreach($filterData['drive_types'] as $driveType)
+                                                                <option value="{{ $driveType }}" {{ $request->drive_type == $driveType ? 'selected' : '' }}>{{ $driveType }}</option>
+                                                            @endforeach
+                                                        </select>
                                                     </div>
                                                 </div>
                                                 <div class="form-group wg-box3">
-                                                    <input type="text" class="text-field" placeholder="Cylinder" value="">
+                                                    <input type="number" name="cylinders" class="text-field" placeholder="Cylinder" value="{{ $request->cylinders }}">
                                                 </div>
                                             </div>
                                             <div class="box1 grid-4">
                                                 <div class="form-group wg-box3">
                                                     <div class="group-select">
-                                                        <div class="nice-select" tabindex="0"><span
-                                                                class="current">Color</span>
-                                                            <ul class="list">
-                                                                <li data-value class="option selected">Color
-                                                                </li>
-                                                                <li data-value="1" class="option">Color</li>
-                                                                <li data-value="2" class="option">Color</li>
-                                                                <li data-value="3" class="option">Color</li>
-                                                                <li data-value="4" class="option">Color</li>
-                                                                <li data-value="5" class="option">Color</li>
-                                                            </ul>
-                                                        </div>
+                                                        <select name="condition" class="nice-select">
+                                                            <option value="">Condition</option>
+                                                            @foreach($filterData['conditions'] as $condition)
+                                                                <option value="{{ $condition }}" {{ $request->condition == $condition ? 'selected' : '' }}>{{ $condition }}</option>
+                                                            @endforeach
+                                                        </select>
                                                     </div>
                                                 </div>
                                                 <div class="form-group wg-box3">
@@ -222,8 +151,8 @@
                                                         <div id="slider-range"></div>
                                                         <div class=" slider-labels">
                                                             <div>
-                                                                <input type="hidden" name="min-value" value="">
-                                                                <input type="hidden" name="max-value" value="">
+                                                                <input type="hidden" name="min_price" value="{{ $request->min_price ?? $filterData['price_range']['min'] }}">
+                                                                <input type="hidden" name="max_price" value="{{ $request->max_price ?? $filterData['price_range']['max'] }}">
                                                             </div>
                                                         </div>
                                                     </div><!-- /.widget_price -->
@@ -258,8 +187,8 @@
                                                         <div id="slider-range3"></div>
                                                         <div class="slider-labels">
                                                             <div>
-                                                                <input type="hidden" name="min-value3" value="">
-                                                                <input type="hidden" name="max-value3" value="">
+                                                                <input type="hidden" name="min_year" value="{{ $request->min_year ?? $filterData['year_range']['min'] }}">
+                                                                <input type="hidden" name="max_year" value="{{ $request->max_year ?? $filterData['year_range']['max'] }}">
                                                             </div>
                                                         </div>
                                                     </div><!-- /.widget_price -->
@@ -268,250 +197,63 @@
                                             <div class="box1 grid-4">
                                                 <div class="form-group wg-box3">
                                                     <div class="group-select">
-                                                        <div class="nice-select" tabindex="0">
-                                                            <span class="current">Door</span>
-                                                            <ul class="list">
-                                                                <li data-value class="option selected">Door</li>
-                                                                <li data-value="1" class="option">Door</li>
-                                                                <li data-value="2" class="option">Door</li>
-                                                                <li data-value="3" class="option">Door</li>
-                                                                <li data-value="4" class="option">Door</li>
-                                                                <li data-value="5" class="option">Door</li>
-                                                            </ul>
-                                                        </div>
+                                                        <select name="fuel_type" class="nice-select">
+                                                            <option value="">Fuel Type</option>
+                                                            @foreach($filterData['fuel_types'] as $fuelType)
+                                                                <option value="{{ $fuelType }}" {{ $request->fuel_type == $fuelType ? 'selected' : '' }}>{{ $fuelType }}</option>
+                                                            @endforeach
+                                                        </select>
                                                     </div>
                                                 </div>
 
                                                 <div class="form-group wg-box3">
                                                     <div class="group-select">
-                                                        <div class="nice-select" tabindex="0">
-                                                            <span class="current">Seat</span>
-                                                            <ul class="list">
-                                                                <li data-value class="option selected">Seat</li>
-                                                                <li data-value="1" class="option">Seat</li>
-                                                                <li data-value="2" class="option">Seat</li>
-                                                                <li data-value="3" class="option">Seat</li>
-                                                                <li data-value="4" class="option">Seat</li>
-                                                                <li data-value="5" class="option">Seat</li>
-                                                            </ul>
-                                                        </div>
+                                                        <select name="transmission" class="nice-select">
+                                                            <option value="">Transmission</option>
+                                                            @foreach($filterData['transmissions'] as $transmission)
+                                                                <option value="{{ $transmission }}" {{ $request->transmission == $transmission ? 'selected' : '' }}>{{ $transmission }}</option>
+                                                            @endforeach
+                                                        </select>
                                                     </div>
                                                 </div>
                                                 <div class="form-group wg-box3">
                                                     <div class="group-select">
-                                                        <div class="nice-select" tabindex="0">
-                                                            <span class="current">Ownership</span>
-                                                            <ul class="list">
-                                                                <li data-value class="option selected">
-                                                                    Ownership</li>
-                                                                <li data-value="1" class="option">Ownership
-                                                                </li>
-                                                                <li data-value="2" class="option">Ownership
-                                                                </li>
-                                                                <li data-value="3" class="option">Ownership
-                                                                </li>
-                                                                <li data-value="4" class="option">Ownership
-                                                                </li>
-                                                                <li data-value="5" class="option">Ownership
-                                                                </li>
-                                                            </ul>
-                                                        </div>
+                                                        <select name="color" class="nice-select">
+                                                            <option value="">Color</option>
+                                                            @foreach($filterData['colors'] as $color)
+                                                                <option value="{{ $color }}" {{ $request->color == $color ? 'selected' : '' }}>{{ $color }}</option>
+                                                            @endforeach
+                                                        </select>
                                                     </div>
                                                 </div>
                                                 <div class="form-group wg-box3">
-                                                    <input type="text" class="text-field" placeholder="Cylinder" value="">
+                                                    <input type="number" name="engine_size" class="text-field" placeholder="Engine Size" value="{{ $request->engine_size }}">
                                                 </div>
                                             </div>
                                             <div class="boder-wg"></div>
                                             <div class="features-wrap">
                                                 <h5>Features</h5>
                                                 <div class="box2 grid-5">
-                                                    <div class="form-group wg-box4">
-                                                        <div class="title fs-16 fw-5 lh-20 text-color-2">Request
-                                                            Price Label</div>
-                                                        <div class="tf-amenities bg-white">
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">A/C:
-                                                                    Front</span>
-                                                            </label>
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Backup
-                                                                    Camera</span>
-                                                            </label>
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Cruise
-                                                                    Control</span>
-                                                            </label>
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Navigation</span>
-                                                            </label>
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Power
-                                                                    Locks</span>
-                                                            </label>
+                                                    @foreach($features->chunk(5) as $featureChunk)
+                                                        <div class="form-group wg-box4">
+                                                            <div class="title fs-16 fw-5 lh-20 text-color-2">
+                                                                {{ $loop->iteration == 1 ? 'Request Price Label' :
+                                                                   ($loop->iteration == 2 ? 'Entertainment' :
+                                                                   ($loop->iteration == 3 ? 'Safety' :
+                                                                   ($loop->iteration == 4 ? 'Interior' : 'Exterior'))) }}
+                                                            </div>
+                                                            <div class="tf-amenities bg-white">
+                                                                @foreach($featureChunk as $feature)
+                                                                    <label class="flex-three">
+                                                                        <input name="features[]" type="checkbox" value="{{ $feature->id }}"
+                                                                               {{ in_array($feature->id, $request->features ?? []) ? 'checked' : '' }} />
+                                                                        <span class="btn-checkbox"></span>
+                                                                        <span class="text-color-2 font-2">{{ $feature->name }}</span>
+                                                                    </label>
+                                                                @endforeach
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="form-group wg-box4">
-                                                        <div class="title fs-16 fw-5 lh-20 text-color-2">
-                                                            Entertainment</div>
-                                                        <div class="tf-amenities bg-white">
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Audio
-                                                                    system</span>
-                                                            </label>
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Touchscreen
-                                                                    display</span>
-                                                            </label>
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">GPS
-                                                                    navigation</span>
-                                                            </label>
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Phone
-                                                                    connectivity</span>
-                                                            </label>
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">In-car
-                                                                    Wi-Fi</span>
-                                                            </label>
-                                                        </div>
-                                                    </div>
-                                                    <div class="form-group wg-box4">
-                                                        <div class="title fs-16 fw-5 lh-20 text-color-2">Safety
-                                                        </div>
-                                                        <div class="tf-amenities bg-white">
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Anti-lock
-                                                                    brake
-                                                                    system (ABS):</span>
-                                                            </label>
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Electronic
-                                                                    stability
-                                                                    control (ESC)</span>
-                                                            </label>
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Brake assist
-                                                                    (BA)</span>
-                                                            </label>
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Airbags</span>
-                                                            </label>
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Blind spot
-                                                                    monitoring
-                                                                    system (BSM)</span>
-                                                            </label>
-                                                        </div>
-                                                    </div>
-                                                    <div class="form-group wg-box4">
-                                                        <div class="title fs-16 fw-5 lh-20 text-color-2">
-                                                            Interior</div>
-                                                        <div class="tf-amenities bg-white">
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Premium
-                                                                    leather
-                                                                    seats</span>
-                                                            </label>
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Wood
-                                                                    trim</span>
-                                                            </label>
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Mini
-                                                                    bar</span>
-                                                            </label>
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Rear seat
-                                                                    ventilation
-                                                                    system</span>
-                                                            </label>
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Large
-                                                                    infotainment
-                                                                    screen</span>
-                                                            </label>
-                                                        </div>
-                                                    </div>
-                                                    <div class="form-group wg-box4">
-                                                        <div class="title fs-16 fw-5 lh-20 text-color-2">
-                                                            Exterior</div>
-                                                        <div class="tf-amenities bg-white">
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Chrome-plated
-                                                                    grill</span>
-                                                            </label>
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Smart
-                                                                    headlight
-                                                                    cluster</span>
-                                                            </label>
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Premium
-                                                                    wheels</span>
-                                                            </label>
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">Body character
-                                                                    lines</span>
-                                                            </label>
-                                                            <label class="flex-three">
-                                                                <input name="newsletter" type="checkbox" />
-                                                                <span class="btn-checkbox"></span>
-                                                                <span class="text-color-2 font-2">High-quality
-                                                                    paint</span>
-                                                            </label>
-
-                                                        </div>
-                                                    </div>
+                                                    @endforeach
                                                 </div>
                                             </div>
                                         </div>
@@ -532,1010 +274,39 @@
                 <div class="col-lg-12">
                     <div class="heading-section">
                         <h2>Listing grid</h2>
-                        <p class="mt-18">There Are Currently 17 Results</p>
+                        <p class="mt-18">There Are Currently {{ $cars->total() }} Results</p>
                     </div>
                 </div>
                 <div class="col-lg-12">
-                    <div class="list-car-grid-4 gap-30">
-                        <div class="box-car-list hv-one">
-                            <div class="image-group relative ">
-                                <div class="top flex-two">
-                                    <ul class="d-flex gap-8">
-                                        <li class="flag-tag success">Featured</li>
-                                        <li class="flag-tag style-1">
-                                            <div class="icon">
-                                                <svg width="16" height="13" viewBox="0 0 16 13" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M1.5 9L4.93933 5.56067C5.07862 5.42138 5.24398 5.31089 5.42597 5.2355C5.60796 5.16012 5.80302 5.12132 6 5.12132C6.19698 5.12132 6.39204 5.16012 6.57403 5.2355C6.75602 5.31089 6.92138 5.42138 7.06067 5.56067L10.5 9M9.5 8L10.4393 7.06067C10.5786 6.92138 10.744 6.81089 10.926 6.7355C11.108 6.66012 11.303 6.62132 11.5 6.62132C11.697 6.62132 11.892 6.66012 12.074 6.7355C12.256 6.81089 12.4214 6.92138 12.5607 7.06067L14.5 9M2.5 11.5H13.5C13.7652 11.5 14.0196 11.3946 14.2071 11.2071C14.3946 11.0196 14.5 10.7652 14.5 10.5V2.5C14.5 2.23478 14.3946 1.98043 14.2071 1.79289C14.0196 1.60536 13.7652 1.5 13.5 1.5H2.5C2.23478 1.5 1.98043 1.60536 1.79289 1.79289C1.60536 1.98043 1.5 2.23478 1.5 2.5V10.5C1.5 10.7652 1.60536 11.0196 1.79289 11.2071C1.98043 11.3946 2.23478 11.5 2.5 11.5ZM9.5 4H9.50533V4.00533H9.5V4ZM9.75 4C9.75 4.0663 9.72366 4.12989 9.67678 4.17678C9.62989 4.22366 9.5663 4.25 9.5 4.25C9.4337 4.25 9.37011 4.22366 9.32322 4.17678C9.27634 4.12989 9.25 4.0663 9.25 4C9.25 3.9337 9.27634 3.87011 9.32322 3.82322C9.37011 3.77634 9.4337 3.75 9.5 3.75C9.5663 3.75 9.62989 3.77634 9.67678 3.82322C9.72366 3.87011 9.75 3.9337 9.75 4Z"
-                                                        stroke="white" stroke-width="1.5" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </div>
-                                            6
-                                        </li>
-                                    </ul>
-                                    <div class="year flag-tag">2024</div>
-                                </div>
-                                <ul class="change-heart flex">
-                                    <li class="box-icon w-32">
-                                        <a data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom"
-                                            aria-controls="offcanvasBottom" class="icon">
-                                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M5.25 16.5L1.5 12.75M1.5 12.75L5.25 9M1.5 12.75H12.75M12.75 1.5L16.5 5.25M16.5 5.25L12.75 9M16.5 5.25H5.25"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                    <li class="box-icon w-32">
-                                        <a href="my-favorite.html" class="icon">
-                                            <svg width="18" height="16" viewBox="0 0 18 16" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M16.5 4.875C16.5 2.80417 14.7508 1.125 12.5933 1.125C10.9808 1.125 9.59583 2.06333 9 3.4025C8.40417 2.06333 7.01917 1.125 5.40583 1.125C3.25 1.125 1.5 2.80417 1.5 4.875C1.5 10.8917 9 14.875 9 14.875C9 14.875 16.5 10.8917 16.5 4.875Z"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                </ul>
-                                <div class="img-style">
-                                    <img class="lazyload" data-src="assets/images/car-list/car4.jpg"
-                                        src="assets/images/car-list/car4.jpg" alt="image">
-                                </div>
+                    <div class="list-car-grid-3 gap-30">
+                        @forelse($cars as $car)
+                            <x-car-listing-card
+                                :carId="$car->id"
+                                :title="$car->name"
+                                :year="$car->year"
+                                :dealerPrice="$car->dealer_price"
+                                :monthlyPayment="$car->monthly_payment"
+                                :dueAtSigning="$car->due_at_signing"
+                                :termMonths="$car->term_months"
+                                :mileage="$car->mileage"
+                                :imageUrl="$car->images->first() ? $car->images->first()->image_path : 'assets/images/car/car.jpg'"
+                                :detailUrl="route('cars.show', $car->slug)"
+                                :whatsappNumber="'1234567890'"
+                                :imageCount="$car->images->count()"
+                                :isFeatured="$car->is_featured"
+                            />
+                        @empty
+                            <div class="col-12 text-center">
+                                <p class="text-muted">No cars found matching your criteria.</p>
                             </div>
-                            <div class="content">
-                                <div class="text-address">
-                                    <p class="text-color-3 font">Sedan</p>
-                                </div>
-                                <h5 class="link-style-1">
-                                    <a href="listing-detail-v1.html">2017 BMV X1 xDrive 20d xline</a>
-                                </h5>
-                                <div class="icon-box flex flex-wrap">
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-km1"></i>
-                                        <span>72,491 kms</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-diesel"></i>
-                                        <span>Diesel</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-automatic"></i>
-                                        <span>Automatic</span>
-                                    </div>
-                                </div>
-                                <div class="money fs-20 fw-5 lh-25 text-color-3">$73,000</div>
-                                <div class="days-box flex justify-space align-center">
-                                    <div class="img-author">
-                                        <img class="lazyload" data-src="assets/images/author/avt-cm1.jpg"
-                                            src="assets/images/author/avt-cm1.jpg" alt="image">
-                                        <span class="font text-color-2 fw-5">Cooper, Kristin</span>
-                                    </div>
-                                    <a href="listing-detail-v1.html" class="view-car">View car</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="box-car-list hv-one">
-                            <div class="image-group relative ">
-                                <div class="top flex-two">
-                                    <ul class="d-flex gap-8">
-                                        <li class="flag-tag success">Featured</li>
-                                        <li class="flag-tag style-1">
-                                            <div class="icon">
-                                                <svg width="16" height="13" viewBox="0 0 16 13" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M1.5 9L4.93933 5.56067C5.07862 5.42138 5.24398 5.31089 5.42597 5.2355C5.60796 5.16012 5.80302 5.12132 6 5.12132C6.19698 5.12132 6.39204 5.16012 6.57403 5.2355C6.75602 5.31089 6.92138 5.42138 7.06067 5.56067L10.5 9M9.5 8L10.4393 7.06067C10.5786 6.92138 10.744 6.81089 10.926 6.7355C11.108 6.66012 11.303 6.62132 11.5 6.62132C11.697 6.62132 11.892 6.66012 12.074 6.7355C12.256 6.81089 12.4214 6.92138 12.5607 7.06067L14.5 9M2.5 11.5H13.5C13.7652 11.5 14.0196 11.3946 14.2071 11.2071C14.3946 11.0196 14.5 10.7652 14.5 10.5V2.5C14.5 2.23478 14.3946 1.98043 14.2071 1.79289C14.0196 1.60536 13.7652 1.5 13.5 1.5H2.5C2.23478 1.5 1.98043 1.60536 1.79289 1.79289C1.60536 1.98043 1.5 2.23478 1.5 2.5V10.5C1.5 10.7652 1.60536 11.0196 1.79289 11.2071C1.98043 11.3946 2.23478 11.5 2.5 11.5ZM9.5 4H9.50533V4.00533H9.5V4ZM9.75 4C9.75 4.0663 9.72366 4.12989 9.67678 4.17678C9.62989 4.22366 9.5663 4.25 9.5 4.25C9.4337 4.25 9.37011 4.22366 9.32322 4.17678C9.27634 4.12989 9.25 4.0663 9.25 4C9.25 3.9337 9.27634 3.87011 9.32322 3.82322C9.37011 3.77634 9.4337 3.75 9.5 3.75C9.5663 3.75 9.62989 3.77634 9.67678 3.82322C9.72366 3.87011 9.75 3.9337 9.75 4Z"
-                                                        stroke="white" stroke-width="1.5" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </div>
-                                            6
-                                        </li>
-                                    </ul>
-                                    <div class="year flag-tag">2024</div>
-                                </div>
-                                <ul class="change-heart flex">
-                                    <li class="box-icon w-32">
-                                        <a data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom"
-                                            aria-controls="offcanvasBottom" class="icon">
-                                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M5.25 16.5L1.5 12.75M1.5 12.75L5.25 9M1.5 12.75H12.75M12.75 1.5L16.5 5.25M16.5 5.25L12.75 9M16.5 5.25H5.25"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                    <li class="box-icon w-32">
-                                        <a href="my-favorite.html" class="icon">
-                                            <svg width="18" height="16" viewBox="0 0 18 16" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M16.5 4.875C16.5 2.80417 14.7508 1.125 12.5933 1.125C10.9808 1.125 9.59583 2.06333 9 3.4025C8.40417 2.06333 7.01917 1.125 5.40583 1.125C3.25 1.125 1.5 2.80417 1.5 4.875C1.5 10.8917 9 14.875 9 14.875C9 14.875 16.5 10.8917 16.5 4.875Z"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                </ul>
-                                <div class="img-style">
-                                    <img class="lazyload" data-src="assets/images/car-list/car13.jpg"
-                                        src="assets/images/car-list/car13.jpg" alt="image">
-                                </div>
-                            </div>
-                            <div class="content">
-                                <div class="text-address">
-                                    <p class="text-color-3 font">Sedan</p>
-                                </div>
-                                <h5 class="link-style-1">
-                                    <a href="listing-detail-v1.html">2017 BMV X1 xDrive 20d xline</a>
-                                </h5>
-                                <div class="icon-box flex flex-wrap">
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-km1"></i>
-                                        <span>72,491 kms</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-diesel"></i>
-                                        <span>Diesel</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-automatic"></i>
-                                        <span>Automatic</span>
-                                    </div>
-                                </div>
-                                <div class="money fs-20 fw-5 lh-25 text-color-3">$73,000</div>
-                                <div class="days-box flex justify-space align-center">
-                                    <div class="img-author">
-                                        <img class="lazyload" data-src="assets/images/author/1.jpg"
-                                            src="assets/images/author/1.jpg" alt="image">
-                                        <span class="font text-color-2 fw-5">Cooper, Kristin</span>
-                                    </div>
-                                    <a href="listing-detail-v1.html" class="view-car">View car</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="box-car-list hv-one">
-                            <div class="image-group relative ">
-                                <div class="top flex-two">
-                                    <ul class="d-flex gap-8">
-                                        <li class="flag-tag success">Featured</li>
-                                        <li class="flag-tag style-1">
-                                            <div class="icon">
-                                                <svg width="16" height="13" viewBox="0 0 16 13" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M1.5 9L4.93933 5.56067C5.07862 5.42138 5.24398 5.31089 5.42597 5.2355C5.60796 5.16012 5.80302 5.12132 6 5.12132C6.19698 5.12132 6.39204 5.16012 6.57403 5.2355C6.75602 5.31089 6.92138 5.42138 7.06067 5.56067L10.5 9M9.5 8L10.4393 7.06067C10.5786 6.92138 10.744 6.81089 10.926 6.7355C11.108 6.66012 11.303 6.62132 11.5 6.62132C11.697 6.62132 11.892 6.66012 12.074 6.7355C12.256 6.81089 12.4214 6.92138 12.5607 7.06067L14.5 9M2.5 11.5H13.5C13.7652 11.5 14.0196 11.3946 14.2071 11.2071C14.3946 11.0196 14.5 10.7652 14.5 10.5V2.5C14.5 2.23478 14.3946 1.98043 14.2071 1.79289C14.0196 1.60536 13.7652 1.5 13.5 1.5H2.5C2.23478 1.5 1.98043 1.60536 1.79289 1.79289C1.60536 1.98043 1.5 2.23478 1.5 2.5V10.5C1.5 10.7652 1.60536 11.0196 1.79289 11.2071C1.98043 11.3946 2.23478 11.5 2.5 11.5ZM9.5 4H9.50533V4.00533H9.5V4ZM9.75 4C9.75 4.0663 9.72366 4.12989 9.67678 4.17678C9.62989 4.22366 9.5663 4.25 9.5 4.25C9.4337 4.25 9.37011 4.22366 9.32322 4.17678C9.27634 4.12989 9.25 4.0663 9.25 4C9.25 3.9337 9.27634 3.87011 9.32322 3.82322C9.37011 3.77634 9.4337 3.75 9.5 3.75C9.5663 3.75 9.62989 3.77634 9.67678 3.82322C9.72366 3.87011 9.75 3.9337 9.75 4Z"
-                                                        stroke="white" stroke-width="1.5" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </div>
-                                            6
-                                        </li>
-                                    </ul>
-                                    <div class="year flag-tag">2024</div>
-                                </div>
-                                <ul class="change-heart flex">
-                                    <li class="box-icon w-32">
-                                        <a data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom"
-                                            aria-controls="offcanvasBottom" class="icon">
-                                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M5.25 16.5L1.5 12.75M1.5 12.75L5.25 9M1.5 12.75H12.75M12.75 1.5L16.5 5.25M16.5 5.25L12.75 9M16.5 5.25H5.25"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                    <li class="box-icon w-32">
-                                        <a href="my-favorite.html" class="icon">
-                                            <svg width="18" height="16" viewBox="0 0 18 16" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M16.5 4.875C16.5 2.80417 14.7508 1.125 12.5933 1.125C10.9808 1.125 9.59583 2.06333 9 3.4025C8.40417 2.06333 7.01917 1.125 5.40583 1.125C3.25 1.125 1.5 2.80417 1.5 4.875C1.5 10.8917 9 14.875 9 14.875C9 14.875 16.5 10.8917 16.5 4.875Z"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                </ul>
-                                <div class="img-style">
-                                    <img class="lazyload" data-src="assets/images/car-list/car6.jpg"
-                                        src="assets/images/car-list/car6.jpg" alt="image">
-                                </div>
-                            </div>
-                            <div class="content">
-                                <div class="text-address">
-                                    <p class="text-color-3 font">Sedan</p>
-                                </div>
-                                <h5 class="link-style-1">
-                                    <a href="listing-detail-v1.html">2017 BMV X1 xDrive 20d xline</a>
-                                </h5>
-                                <div class="icon-box flex flex-wrap">
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-km1"></i>
-                                        <span>72,491 kms</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-diesel"></i>
-                                        <span>Diesel</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-automatic"></i>
-                                        <span>Automatic</span>
-                                    </div>
-                                </div>
-                                <div class="money fs-20 fw-5 lh-25 text-color-3">$73,000</div>
-                                <div class="days-box flex justify-space align-center">
-                                    <div class="img-author">
-                                        <img class="lazyload" data-src="assets/images/author/2.jpg"
-                                            src="assets/images/author/2.jpg" alt="image">
-                                        <span class="font text-color-2 fw-5">Flores, Juanita</span>
-                                    </div>
-                                    <a href="listing-detail-v1.html" class="view-car">View car</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="box-car-list hv-one">
-                            <div class="image-group relative ">
-                                <div class="top flex-two">
-                                    <ul class="d-flex gap-8">
-                                        <li class="flag-tag success">Featured</li>
-                                        <li class="flag-tag style-1">
-                                            <div class="icon">
-                                                <svg width="16" height="13" viewBox="0 0 16 13" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M1.5 9L4.93933 5.56067C5.07862 5.42138 5.24398 5.31089 5.42597 5.2355C5.60796 5.16012 5.80302 5.12132 6 5.12132C6.19698 5.12132 6.39204 5.16012 6.57403 5.2355C6.75602 5.31089 6.92138 5.42138 7.06067 5.56067L10.5 9M9.5 8L10.4393 7.06067C10.5786 6.92138 10.744 6.81089 10.926 6.7355C11.108 6.66012 11.303 6.62132 11.5 6.62132C11.697 6.62132 11.892 6.66012 12.074 6.7355C12.256 6.81089 12.4214 6.92138 12.5607 7.06067L14.5 9M2.5 11.5H13.5C13.7652 11.5 14.0196 11.3946 14.2071 11.2071C14.3946 11.0196 14.5 10.7652 14.5 10.5V2.5C14.5 2.23478 14.3946 1.98043 14.2071 1.79289C14.0196 1.60536 13.7652 1.5 13.5 1.5H2.5C2.23478 1.5 1.98043 1.60536 1.79289 1.79289C1.60536 1.98043 1.5 2.23478 1.5 2.5V10.5C1.5 10.7652 1.60536 11.0196 1.79289 11.2071C1.98043 11.3946 2.23478 11.5 2.5 11.5ZM9.5 4H9.50533V4.00533H9.5V4ZM9.75 4C9.75 4.0663 9.72366 4.12989 9.67678 4.17678C9.62989 4.22366 9.5663 4.25 9.5 4.25C9.4337 4.25 9.37011 4.22366 9.32322 4.17678C9.27634 4.12989 9.25 4.0663 9.25 4C9.25 3.9337 9.27634 3.87011 9.32322 3.82322C9.37011 3.77634 9.4337 3.75 9.5 3.75C9.5663 3.75 9.62989 3.77634 9.67678 3.82322C9.72366 3.87011 9.75 3.9337 9.75 4Z"
-                                                        stroke="white" stroke-width="1.5" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </div>
-                                            6
-                                        </li>
-                                    </ul>
-                                    <div class="year flag-tag">2024</div>
-                                </div>
-                                <ul class="change-heart flex">
-                                    <li class="box-icon w-32">
-                                        <a data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom"
-                                            aria-controls="offcanvasBottom" class="icon">
-                                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M5.25 16.5L1.5 12.75M1.5 12.75L5.25 9M1.5 12.75H12.75M12.75 1.5L16.5 5.25M16.5 5.25L12.75 9M16.5 5.25H5.25"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                    <li class="box-icon w-32">
-                                        <a href="my-favorite.html" class="icon">
-                                            <svg width="18" height="16" viewBox="0 0 18 16" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M16.5 4.875C16.5 2.80417 14.7508 1.125 12.5933 1.125C10.9808 1.125 9.59583 2.06333 9 3.4025C8.40417 2.06333 7.01917 1.125 5.40583 1.125C3.25 1.125 1.5 2.80417 1.5 4.875C1.5 10.8917 9 14.875 9 14.875C9 14.875 16.5 10.8917 16.5 4.875Z"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                </ul>
-                                <div class="img-style">
-                                    <img class="lazyload" data-src="assets/images/car-list/car8.jpg"
-                                        src="assets/images/car-list/car8.jpg" alt="image">
-                                </div>
-                            </div>
-                            <div class="content">
-                                <div class="text-address">
-                                    <p class="text-color-3 font">Sedan</p>
-                                </div>
-                                <h5 class="link-style-1">
-                                    <a href="listing-detail-v1.html">2017 BMV X1 xDrive 20d xline</a>
-                                </h5>
-                                <div class="icon-box flex flex-wrap">
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-km1"></i>
-                                        <span>72,491 kms</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-diesel"></i>
-                                        <span>Diesel</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-automatic"></i>
-                                        <span>Automatic</span>
-                                    </div>
-                                </div>
-                                <div class="money fs-20 fw-5 lh-25 text-color-3">$73,000</div>
-                                <div class="days-box flex justify-space align-center">
-                                    <div class="img-author">
-                                        <img class="lazyload" data-src="assets/images/author/3.png"
-                                            src="assets/images/author/3.png" alt="image">
-                                        <span class="font text-color-2 fw-5">Henry, Arthur</span>
-                                    </div>
-                                    <a href="listing-detail-v1.html" class="view-car">View car</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="box-car-list hv-one">
-                            <div class="image-group relative ">
-                                <div class="top flex-two">
-                                    <ul class="d-flex gap-8">
-                                        <li class="flag-tag success">Featured</li>
-                                        <li class="flag-tag style-1">
-                                            <div class="icon">
-                                                <svg width="16" height="13" viewBox="0 0 16 13" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M1.5 9L4.93933 5.56067C5.07862 5.42138 5.24398 5.31089 5.42597 5.2355C5.60796 5.16012 5.80302 5.12132 6 5.12132C6.19698 5.12132 6.39204 5.16012 6.57403 5.2355C6.75602 5.31089 6.92138 5.42138 7.06067 5.56067L10.5 9M9.5 8L10.4393 7.06067C10.5786 6.92138 10.744 6.81089 10.926 6.7355C11.108 6.66012 11.303 6.62132 11.5 6.62132C11.697 6.62132 11.892 6.66012 12.074 6.7355C12.256 6.81089 12.4214 6.92138 12.5607 7.06067L14.5 9M2.5 11.5H13.5C13.7652 11.5 14.0196 11.3946 14.2071 11.2071C14.3946 11.0196 14.5 10.7652 14.5 10.5V2.5C14.5 2.23478 14.3946 1.98043 14.2071 1.79289C14.0196 1.60536 13.7652 1.5 13.5 1.5H2.5C2.23478 1.5 1.98043 1.60536 1.79289 1.79289C1.60536 1.98043 1.5 2.23478 1.5 2.5V10.5C1.5 10.7652 1.60536 11.0196 1.79289 11.2071C1.98043 11.3946 2.23478 11.5 2.5 11.5ZM9.5 4H9.50533V4.00533H9.5V4ZM9.75 4C9.75 4.0663 9.72366 4.12989 9.67678 4.17678C9.62989 4.22366 9.5663 4.25 9.5 4.25C9.4337 4.25 9.37011 4.22366 9.32322 4.17678C9.27634 4.12989 9.25 4.0663 9.25 4C9.25 3.9337 9.27634 3.87011 9.32322 3.82322C9.37011 3.77634 9.4337 3.75 9.5 3.75C9.5663 3.75 9.62989 3.77634 9.67678 3.82322C9.72366 3.87011 9.75 3.9337 9.75 4Z"
-                                                        stroke="white" stroke-width="1.5" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </div>
-                                            6
-                                        </li>
-                                    </ul>
-                                    <div class="year flag-tag">2024</div>
-                                </div>
-                                <ul class="change-heart flex">
-                                    <li class="box-icon w-32">
-                                        <a data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom"
-                                            aria-controls="offcanvasBottom" class="icon">
-                                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M5.25 16.5L1.5 12.75M1.5 12.75L5.25 9M1.5 12.75H12.75M12.75 1.5L16.5 5.25M16.5 5.25L12.75 9M16.5 5.25H5.25"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                    <li class="box-icon w-32">
-                                        <a href="my-favorite.html" class="icon">
-                                            <svg width="18" height="16" viewBox="0 0 18 16" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M16.5 4.875C16.5 2.80417 14.7508 1.125 12.5933 1.125C10.9808 1.125 9.59583 2.06333 9 3.4025C8.40417 2.06333 7.01917 1.125 5.40583 1.125C3.25 1.125 1.5 2.80417 1.5 4.875C1.5 10.8917 9 14.875 9 14.875C9 14.875 16.5 10.8917 16.5 4.875Z"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                </ul>
-                                <div class="img-style">
-                                    <img class="lazyload" data-src="assets/images/car-list/car9.jpg"
-                                        src="assets/images/car-list/car9.jpg" alt="image">
-                                </div>
-                            </div>
-                            <div class="content">
-                                <div class="text-address">
-                                    <p class="text-color-3 font">Sedan</p>
-                                </div>
-                                <h5 class="link-style-1">
-                                    <a href="listing-detail-v1.html">2017 BMV X1 xDrive 20d xline</a>
-                                </h5>
-                                <div class="icon-box flex flex-wrap">
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-km1"></i>
-                                        <span>72,491 kms</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-diesel"></i>
-                                        <span>Diesel</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-automatic"></i>
-                                        <span>Automatic</span>
-                                    </div>
-                                </div>
-                                <div class="money fs-20 fw-5 lh-25 text-color-3">$73,000</div>
-                                <div class="days-box flex justify-space align-center">
-                                    <div class="img-author">
-                                        <img class="lazyload" data-src="assets/images/author/4.jpg"
-                                            src="assets/images/author/4.jpg" alt="image">
-                                        <span class="font text-color-2 fw-5">Nguyen, Shane</span>
-                                    </div>
-                                    <a href="listing-detail-v1.html" class="view-car">View car</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="box-car-list hv-one">
-                            <div class="image-group relative ">
-                                <div class="top flex-two">
-                                    <ul class="d-flex gap-8">
-                                        <li class="flag-tag success">Featured</li>
-                                        <li class="flag-tag style-1">
-                                            <div class="icon">
-                                                <svg width="16" height="13" viewBox="0 0 16 13" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M1.5 9L4.93933 5.56067C5.07862 5.42138 5.24398 5.31089 5.42597 5.2355C5.60796 5.16012 5.80302 5.12132 6 5.12132C6.19698 5.12132 6.39204 5.16012 6.57403 5.2355C6.75602 5.31089 6.92138 5.42138 7.06067 5.56067L10.5 9M9.5 8L10.4393 7.06067C10.5786 6.92138 10.744 6.81089 10.926 6.7355C11.108 6.66012 11.303 6.62132 11.5 6.62132C11.697 6.62132 11.892 6.66012 12.074 6.7355C12.256 6.81089 12.4214 6.92138 12.5607 7.06067L14.5 9M2.5 11.5H13.5C13.7652 11.5 14.0196 11.3946 14.2071 11.2071C14.3946 11.0196 14.5 10.7652 14.5 10.5V2.5C14.5 2.23478 14.3946 1.98043 14.2071 1.79289C14.0196 1.60536 13.7652 1.5 13.5 1.5H2.5C2.23478 1.5 1.98043 1.60536 1.79289 1.79289C1.60536 1.98043 1.5 2.23478 1.5 2.5V10.5C1.5 10.7652 1.60536 11.0196 1.79289 11.2071C1.98043 11.3946 2.23478 11.5 2.5 11.5ZM9.5 4H9.50533V4.00533H9.5V4ZM9.75 4C9.75 4.0663 9.72366 4.12989 9.67678 4.17678C9.62989 4.22366 9.5663 4.25 9.5 4.25C9.4337 4.25 9.37011 4.22366 9.32322 4.17678C9.27634 4.12989 9.25 4.0663 9.25 4C9.25 3.9337 9.27634 3.87011 9.32322 3.82322C9.37011 3.77634 9.4337 3.75 9.5 3.75C9.5663 3.75 9.62989 3.77634 9.67678 3.82322C9.72366 3.87011 9.75 3.9337 9.75 4Z"
-                                                        stroke="white" stroke-width="1.5" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </div>
-                                            6
-                                        </li>
-                                    </ul>
-                                    <div class="year flag-tag">2024</div>
-                                </div>
-                                <ul class="change-heart flex">
-                                    <li class="box-icon w-32">
-                                        <a data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom"
-                                            aria-controls="offcanvasBottom" class="icon">
-                                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M5.25 16.5L1.5 12.75M1.5 12.75L5.25 9M1.5 12.75H12.75M12.75 1.5L16.5 5.25M16.5 5.25L12.75 9M16.5 5.25H5.25"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                    <li class="box-icon w-32">
-                                        <a href="my-favorite.html" class="icon">
-                                            <svg width="18" height="16" viewBox="0 0 18 16" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M16.5 4.875C16.5 2.80417 14.7508 1.125 12.5933 1.125C10.9808 1.125 9.59583 2.06333 9 3.4025C8.40417 2.06333 7.01917 1.125 5.40583 1.125C3.25 1.125 1.5 2.80417 1.5 4.875C1.5 10.8917 9 14.875 9 14.875C9 14.875 16.5 10.8917 16.5 4.875Z"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                </ul>
-                                <div class="img-style">
-                                    <img class="lazyload" data-src="assets/images/car-list/car10.jpg"
-                                        src="assets/images/car-list/car10.jpg" alt="image">
-                                </div>
-                            </div>
-                            <div class="content">
-                                <div class="text-address">
-                                    <p class="text-color-3 font">Sedan</p>
-                                </div>
-                                <h5 class="link-style-1">
-                                    <a href="listing-detail-v1.html">2017 BMV X1 xDrive 20d xline</a>
-                                </h5>
-                                <div class="icon-box flex flex-wrap">
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-km1"></i>
-                                        <span>72,491 kms</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-diesel"></i>
-                                        <span>Diesel</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-automatic"></i>
-                                        <span>Automatic</span>
-                                    </div>
-                                </div>
-                                <div class="money fs-20 fw-5 lh-25 text-color-3">$73,000</div>
-                                <div class="days-box flex justify-space align-center">
-                                    <div class="img-author">
-                                        <img class="lazyload" data-src="assets/images/author/avt-cm1.jpg"
-                                            src="assets/images/author/avt-cm1.jpg" alt="image">
-                                        <span class="font text-color-2 fw-5">Nguyen, Shane</span>
-                                    </div>
-                                    <a href="listing-detail-v1.html" class="view-car">View car</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="box-car-list hv-one">
-                            <div class="image-group relative ">
-                                <div class="top flex-two">
-                                    <ul class="d-flex gap-8">
-                                        <li class="flag-tag success">Featured</li>
-                                        <li class="flag-tag style-1">
-                                            <div class="icon">
-                                                <svg width="16" height="13" viewBox="0 0 16 13" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M1.5 9L4.93933 5.56067C5.07862 5.42138 5.24398 5.31089 5.42597 5.2355C5.60796 5.16012 5.80302 5.12132 6 5.12132C6.19698 5.12132 6.39204 5.16012 6.57403 5.2355C6.75602 5.31089 6.92138 5.42138 7.06067 5.56067L10.5 9M9.5 8L10.4393 7.06067C10.5786 6.92138 10.744 6.81089 10.926 6.7355C11.108 6.66012 11.303 6.62132 11.5 6.62132C11.697 6.62132 11.892 6.66012 12.074 6.7355C12.256 6.81089 12.4214 6.92138 12.5607 7.06067L14.5 9M2.5 11.5H13.5C13.7652 11.5 14.0196 11.3946 14.2071 11.2071C14.3946 11.0196 14.5 10.7652 14.5 10.5V2.5C14.5 2.23478 14.3946 1.98043 14.2071 1.79289C14.0196 1.60536 13.7652 1.5 13.5 1.5H2.5C2.23478 1.5 1.98043 1.60536 1.79289 1.79289C1.60536 1.98043 1.5 2.23478 1.5 2.5V10.5C1.5 10.7652 1.60536 11.0196 1.79289 11.2071C1.98043 11.3946 2.23478 11.5 2.5 11.5ZM9.5 4H9.50533V4.00533H9.5V4ZM9.75 4C9.75 4.0663 9.72366 4.12989 9.67678 4.17678C9.62989 4.22366 9.5663 4.25 9.5 4.25C9.4337 4.25 9.37011 4.22366 9.32322 4.17678C9.27634 4.12989 9.25 4.0663 9.25 4C9.25 3.9337 9.27634 3.87011 9.32322 3.82322C9.37011 3.77634 9.4337 3.75 9.5 3.75C9.5663 3.75 9.62989 3.77634 9.67678 3.82322C9.72366 3.87011 9.75 3.9337 9.75 4Z"
-                                                        stroke="white" stroke-width="1.5" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </div>
-                                            6
-                                        </li>
-                                    </ul>
-                                    <div class="year flag-tag">2024</div>
-                                </div>
-                                <ul class="change-heart flex">
-                                    <li class="box-icon w-32">
-                                        <a data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom"
-                                            aria-controls="offcanvasBottom" class="icon">
-                                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M5.25 16.5L1.5 12.75M1.5 12.75L5.25 9M1.5 12.75H12.75M12.75 1.5L16.5 5.25M16.5 5.25L12.75 9M16.5 5.25H5.25"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                    <li class="box-icon w-32">
-                                        <a href="my-favorite.html" class="icon">
-                                            <svg width="18" height="16" viewBox="0 0 18 16" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M16.5 4.875C16.5 2.80417 14.7508 1.125 12.5933 1.125C10.9808 1.125 9.59583 2.06333 9 3.4025C8.40417 2.06333 7.01917 1.125 5.40583 1.125C3.25 1.125 1.5 2.80417 1.5 4.875C1.5 10.8917 9 14.875 9 14.875C9 14.875 16.5 10.8917 16.5 4.875Z"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                </ul>
-                                <div class="img-style">
-                                    <img class="lazyload" data-src="assets/images/car-list/car11.jpg"
-                                        src="assets/images/car-list/car11.jpg" alt="image">
-                                </div>
-                            </div>
-                            <div class="content">
-                                <div class="text-address">
-                                    <p class="text-color-3 font">Sedan</p>
-                                </div>
-                                <h5 class="link-style-1">
-                                    <a href="listing-detail-v1.html">2017 BMV X1 xDrive 20d xline</a>
-                                </h5>
-                                <div class="icon-box flex flex-wrap">
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-km1"></i>
-                                        <span>72,491 kms</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-diesel"></i>
-                                        <span>Diesel</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-automatic"></i>
-                                        <span>Automatic</span>
-                                    </div>
-                                </div>
-                                <div class="money fs-20 fw-5 lh-25 text-color-3">$73,000</div>
-                                <div class="days-box flex justify-space align-center">
-                                    <div class="img-author">
-                                        <img class="lazyload" data-src="assets/images/author/5.jpg"
-                                            src="assets/images/author/5.jpg" alt="image">
-                                        <span class="font text-color-2 fw-5">Miles, Esther</span>
-                                    </div>
-                                    <a href="listing-detail-v1.html" class="view-car">View car</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="box-car-list hv-one">
-                            <div class="image-group relative ">
-                                <div class="top flex-two">
-                                    <ul class="d-flex gap-8">
-                                        <li class="flag-tag success">Featured</li>
-                                        <li class="flag-tag style-1">
-                                            <div class="icon">
-                                                <svg width="16" height="13" viewBox="0 0 16 13" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M1.5 9L4.93933 5.56067C5.07862 5.42138 5.24398 5.31089 5.42597 5.2355C5.60796 5.16012 5.80302 5.12132 6 5.12132C6.19698 5.12132 6.39204 5.16012 6.57403 5.2355C6.75602 5.31089 6.92138 5.42138 7.06067 5.56067L10.5 9M9.5 8L10.4393 7.06067C10.5786 6.92138 10.744 6.81089 10.926 6.7355C11.108 6.66012 11.303 6.62132 11.5 6.62132C11.697 6.62132 11.892 6.66012 12.074 6.7355C12.256 6.81089 12.4214 6.92138 12.5607 7.06067L14.5 9M2.5 11.5H13.5C13.7652 11.5 14.0196 11.3946 14.2071 11.2071C14.3946 11.0196 14.5 10.7652 14.5 10.5V2.5C14.5 2.23478 14.3946 1.98043 14.2071 1.79289C14.0196 1.60536 13.7652 1.5 13.5 1.5H2.5C2.23478 1.5 1.98043 1.60536 1.79289 1.79289C1.60536 1.98043 1.5 2.23478 1.5 2.5V10.5C1.5 10.7652 1.60536 11.0196 1.79289 11.2071C1.98043 11.3946 2.23478 11.5 2.5 11.5ZM9.5 4H9.50533V4.00533H9.5V4ZM9.75 4C9.75 4.0663 9.72366 4.12989 9.67678 4.17678C9.62989 4.22366 9.5663 4.25 9.5 4.25C9.4337 4.25 9.37011 4.22366 9.32322 4.17678C9.27634 4.12989 9.25 4.0663 9.25 4C9.25 3.9337 9.27634 3.87011 9.32322 3.82322C9.37011 3.77634 9.4337 3.75 9.5 3.75C9.5663 3.75 9.62989 3.77634 9.67678 3.82322C9.72366 3.87011 9.75 3.9337 9.75 4Z"
-                                                        stroke="white" stroke-width="1.5" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </div>
-                                            6
-                                        </li>
-                                    </ul>
-                                    <div class="year flag-tag">2024</div>
-                                </div>
-                                <ul class="change-heart flex">
-                                    <li class="box-icon w-32">
-                                        <a data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom"
-                                            aria-controls="offcanvasBottom" class="icon">
-                                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M5.25 16.5L1.5 12.75M1.5 12.75L5.25 9M1.5 12.75H12.75M12.75 1.5L16.5 5.25M16.5 5.25L12.75 9M16.5 5.25H5.25"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                    <li class="box-icon w-32">
-                                        <a href="my-favorite.html" class="icon">
-                                            <svg width="18" height="16" viewBox="0 0 18 16" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M16.5 4.875C16.5 2.80417 14.7508 1.125 12.5933 1.125C10.9808 1.125 9.59583 2.06333 9 3.4025C8.40417 2.06333 7.01917 1.125 5.40583 1.125C3.25 1.125 1.5 2.80417 1.5 4.875C1.5 10.8917 9 14.875 9 14.875C9 14.875 16.5 10.8917 16.5 4.875Z"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                </ul>
-                                <div class="img-style">
-                                    <img class="lazyload" data-src="assets/images/car-list/car12.jpg"
-                                        src="assets/images/car-list/car12.jpg" alt="image">
-                                </div>
-                            </div>
-                            <div class="content">
-                                <div class="text-address">
-                                    <p class="text-color-3 font">Sedan</p>
-                                </div>
-                                <h5 class="link-style-1">
-                                    <a href="listing-detail-v1.html">2017 BMV X1 xDrive 20d xline</a>
-                                </h5>
-                                <div class="icon-box flex flex-wrap">
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-km1"></i>
-                                        <span>72,491 kms</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-diesel"></i>
-                                        <span>Diesel</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-automatic"></i>
-                                        <span>Automatic</span>
-                                    </div>
-                                </div>
-                                <div class="money fs-20 fw-5 lh-25 text-color-3">$73,000</div>
-                                <div class="days-box flex justify-space align-center">
-                                    <div class="img-author">
-                                        <img class="lazyload" data-src="assets/images/author/6.png"
-                                            src="assets/images/author/6.png" alt="image">
-                                        <span class="font text-color-2 fw-5">Black, Marvin</span>
-                                    </div>
-                                    <a href="listing-detail-v1.html" class="view-car">View car</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="box-car-list hv-one">
-                            <div class="image-group relative ">
-                                <div class="top flex-two">
-                                    <ul class="d-flex gap-8">
-                                        <li class="flag-tag success">Featured</li>
-                                        <li class="flag-tag style-1">
-                                            <div class="icon">
-                                                <svg width="16" height="13" viewBox="0 0 16 13" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M1.5 9L4.93933 5.56067C5.07862 5.42138 5.24398 5.31089 5.42597 5.2355C5.60796 5.16012 5.80302 5.12132 6 5.12132C6.19698 5.12132 6.39204 5.16012 6.57403 5.2355C6.75602 5.31089 6.92138 5.42138 7.06067 5.56067L10.5 9M9.5 8L10.4393 7.06067C10.5786 6.92138 10.744 6.81089 10.926 6.7355C11.108 6.66012 11.303 6.62132 11.5 6.62132C11.697 6.62132 11.892 6.66012 12.074 6.7355C12.256 6.81089 12.4214 6.92138 12.5607 7.06067L14.5 9M2.5 11.5H13.5C13.7652 11.5 14.0196 11.3946 14.2071 11.2071C14.3946 11.0196 14.5 10.7652 14.5 10.5V2.5C14.5 2.23478 14.3946 1.98043 14.2071 1.79289C14.0196 1.60536 13.7652 1.5 13.5 1.5H2.5C2.23478 1.5 1.98043 1.60536 1.79289 1.79289C1.60536 1.98043 1.5 2.23478 1.5 2.5V10.5C1.5 10.7652 1.60536 11.0196 1.79289 11.2071C1.98043 11.3946 2.23478 11.5 2.5 11.5ZM9.5 4H9.50533V4.00533H9.5V4ZM9.75 4C9.75 4.0663 9.72366 4.12989 9.67678 4.17678C9.62989 4.22366 9.5663 4.25 9.5 4.25C9.4337 4.25 9.37011 4.22366 9.32322 4.17678C9.27634 4.12989 9.25 4.0663 9.25 4C9.25 3.9337 9.27634 3.87011 9.32322 3.82322C9.37011 3.77634 9.4337 3.75 9.5 3.75C9.5663 3.75 9.62989 3.77634 9.67678 3.82322C9.72366 3.87011 9.75 3.9337 9.75 4Z"
-                                                        stroke="white" stroke-width="1.5" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </div>
-                                            6
-                                        </li>
-                                    </ul>
-                                    <div class="year flag-tag">2024</div>
-                                </div>
-                                <ul class="change-heart flex">
-                                    <li class="box-icon w-32">
-                                        <a data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom"
-                                            aria-controls="offcanvasBottom" class="icon">
-                                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M5.25 16.5L1.5 12.75M1.5 12.75L5.25 9M1.5 12.75H12.75M12.75 1.5L16.5 5.25M16.5 5.25L12.75 9M16.5 5.25H5.25"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                    <li class="box-icon w-32">
-                                        <a href="my-favorite.html" class="icon">
-                                            <svg width="18" height="16" viewBox="0 0 18 16" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M16.5 4.875C16.5 2.80417 14.7508 1.125 12.5933 1.125C10.9808 1.125 9.59583 2.06333 9 3.4025C8.40417 2.06333 7.01917 1.125 5.40583 1.125C3.25 1.125 1.5 2.80417 1.5 4.875C1.5 10.8917 9 14.875 9 14.875C9 14.875 16.5 10.8917 16.5 4.875Z"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                </ul>
-                                <div class="img-style">
-                                    <img class="lazyload" data-src="assets/images/car-list/car6.jpg"
-                                        src="assets/images/car-list/car6.jpg" alt="image">
-                                </div>
-                            </div>
-                            <div class="content">
-                                <div class="text-address">
-                                    <p class="text-color-3 font">Sedan</p>
-                                </div>
-                                <h5 class="link-style-1">
-                                    <a href="listing-detail-v1.html">2017 BMV X1 xDrive 20d xline</a>
-                                </h5>
-                                <div class="icon-box flex flex-wrap">
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-km1"></i>
-                                        <span>72,491 kms</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-diesel"></i>
-                                        <span>Diesel</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-automatic"></i>
-                                        <span>Automatic</span>
-                                    </div>
-                                </div>
-                                <div class="money fs-20 fw-5 lh-25 text-color-3">$73,000</div>
-                                <div class="days-box flex justify-space align-center">
-                                    <div class="img-author">
-                                        <img class="lazyload" data-src="assets/images/author/7.jpg"
-                                            src="assets/images/author/7.jpg" alt="image">
-                                        <span class="font text-color-2 fw-5">Flores, Juanita</span>
-                                    </div>
-                                    <a href="listing-detail-v1.html" class="view-car">View car</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="box-car-list hv-one">
-                            <div class="image-group relative ">
-                                <div class="top flex-two">
-                                    <ul class="d-flex gap-8">
-                                        <li class="flag-tag success">Featured</li>
-                                        <li class="flag-tag style-1">
-                                            <div class="icon">
-                                                <svg width="16" height="13" viewBox="0 0 16 13" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M1.5 9L4.93933 5.56067C5.07862 5.42138 5.24398 5.31089 5.42597 5.2355C5.60796 5.16012 5.80302 5.12132 6 5.12132C6.19698 5.12132 6.39204 5.16012 6.57403 5.2355C6.75602 5.31089 6.92138 5.42138 7.06067 5.56067L10.5 9M9.5 8L10.4393 7.06067C10.5786 6.92138 10.744 6.81089 10.926 6.7355C11.108 6.66012 11.303 6.62132 11.5 6.62132C11.697 6.62132 11.892 6.66012 12.074 6.7355C12.256 6.81089 12.4214 6.92138 12.5607 7.06067L14.5 9M2.5 11.5H13.5C13.7652 11.5 14.0196 11.3946 14.2071 11.2071C14.3946 11.0196 14.5 10.7652 14.5 10.5V2.5C14.5 2.23478 14.3946 1.98043 14.2071 1.79289C14.0196 1.60536 13.7652 1.5 13.5 1.5H2.5C2.23478 1.5 1.98043 1.60536 1.79289 1.79289C1.60536 1.98043 1.5 2.23478 1.5 2.5V10.5C1.5 10.7652 1.60536 11.0196 1.79289 11.2071C1.98043 11.3946 2.23478 11.5 2.5 11.5ZM9.5 4H9.50533V4.00533H9.5V4ZM9.75 4C9.75 4.0663 9.72366 4.12989 9.67678 4.17678C9.62989 4.22366 9.5663 4.25 9.5 4.25C9.4337 4.25 9.37011 4.22366 9.32322 4.17678C9.27634 4.12989 9.25 4.0663 9.25 4C9.25 3.9337 9.27634 3.87011 9.32322 3.82322C9.37011 3.77634 9.4337 3.75 9.5 3.75C9.5663 3.75 9.62989 3.77634 9.67678 3.82322C9.72366 3.87011 9.75 3.9337 9.75 4Z"
-                                                        stroke="white" stroke-width="1.5" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </div>
-                                            6
-                                        </li>
-                                    </ul>
-                                    <div class="year flag-tag">2024</div>
-                                </div>
-                                <ul class="change-heart flex">
-                                    <li class="box-icon w-32">
-                                        <a data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom"
-                                            aria-controls="offcanvasBottom" class="icon">
-                                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M5.25 16.5L1.5 12.75M1.5 12.75L5.25 9M1.5 12.75H12.75M12.75 1.5L16.5 5.25M16.5 5.25L12.75 9M16.5 5.25H5.25"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                    <li class="box-icon w-32">
-                                        <a href="my-favorite.html" class="icon">
-                                            <svg width="18" height="16" viewBox="0 0 18 16" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M16.5 4.875C16.5 2.80417 14.7508 1.125 12.5933 1.125C10.9808 1.125 9.59583 2.06333 9 3.4025C8.40417 2.06333 7.01917 1.125 5.40583 1.125C3.25 1.125 1.5 2.80417 1.5 4.875C1.5 10.8917 9 14.875 9 14.875C9 14.875 16.5 10.8917 16.5 4.875Z"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                </ul>
-                                <div class="img-style">
-                                    <img class="lazyload" data-src="assets/images/car-list/car8.jpg"
-                                        src="assets/images/car-list/car8.jpg" alt="image">
-                                </div>
-                            </div>
-                            <div class="content">
-                                <div class="text-address">
-                                    <p class="text-color-3 font">Sedan</p>
-                                </div>
-                                <h5 class="link-style-1">
-                                    <a href="listing-detail-v1.html">2017 BMV X1 xDrive 20d xline</a>
-                                </h5>
-                                <div class="icon-box flex flex-wrap">
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-km1"></i>
-                                        <span>72,491 kms</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-diesel"></i>
-                                        <span>Diesel</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-automatic"></i>
-                                        <span>Automatic</span>
-                                    </div>
-                                </div>
-                                <div class="money fs-20 fw-5 lh-25 text-color-3">$73,000</div>
-                                <div class="days-box flex justify-space align-center">
-                                    <div class="img-author">
-                                        <img class="lazyload" data-src="assets/images/author/8.png"
-                                            src="assets/images/author/8.png" alt="image">
-                                        <span class="font text-color-2 fw-5">Henry, Arthur</span>
-                                    </div>
-                                    <a href="listing-detail-v1.html" class="view-car">View car</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="box-car-list hv-one">
-                            <div class="image-group relative ">
-                                <div class="top flex-two">
-                                    <ul class="d-flex gap-8">
-                                        <li class="flag-tag success">Featured</li>
-                                        <li class="flag-tag style-1">
-                                            <div class="icon">
-                                                <svg width="16" height="13" viewBox="0 0 16 13" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M1.5 9L4.93933 5.56067C5.07862 5.42138 5.24398 5.31089 5.42597 5.2355C5.60796 5.16012 5.80302 5.12132 6 5.12132C6.19698 5.12132 6.39204 5.16012 6.57403 5.2355C6.75602 5.31089 6.92138 5.42138 7.06067 5.56067L10.5 9M9.5 8L10.4393 7.06067C10.5786 6.92138 10.744 6.81089 10.926 6.7355C11.108 6.66012 11.303 6.62132 11.5 6.62132C11.697 6.62132 11.892 6.66012 12.074 6.7355C12.256 6.81089 12.4214 6.92138 12.5607 7.06067L14.5 9M2.5 11.5H13.5C13.7652 11.5 14.0196 11.3946 14.2071 11.2071C14.3946 11.0196 14.5 10.7652 14.5 10.5V2.5C14.5 2.23478 14.3946 1.98043 14.2071 1.79289C14.0196 1.60536 13.7652 1.5 13.5 1.5H2.5C2.23478 1.5 1.98043 1.60536 1.79289 1.79289C1.60536 1.98043 1.5 2.23478 1.5 2.5V10.5C1.5 10.7652 1.60536 11.0196 1.79289 11.2071C1.98043 11.3946 2.23478 11.5 2.5 11.5ZM9.5 4H9.50533V4.00533H9.5V4ZM9.75 4C9.75 4.0663 9.72366 4.12989 9.67678 4.17678C9.62989 4.22366 9.5663 4.25 9.5 4.25C9.4337 4.25 9.37011 4.22366 9.32322 4.17678C9.27634 4.12989 9.25 4.0663 9.25 4C9.25 3.9337 9.27634 3.87011 9.32322 3.82322C9.37011 3.77634 9.4337 3.75 9.5 3.75C9.5663 3.75 9.62989 3.77634 9.67678 3.82322C9.72366 3.87011 9.75 3.9337 9.75 4Z"
-                                                        stroke="white" stroke-width="1.5" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </div>
-                                            6
-                                        </li>
-                                    </ul>
-                                    <div class="year flag-tag">2024</div>
-                                </div>
-                                <ul class="change-heart flex">
-                                    <li class="box-icon w-32">
-                                        <a data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom"
-                                            aria-controls="offcanvasBottom" class="icon">
-                                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M5.25 16.5L1.5 12.75M1.5 12.75L5.25 9M1.5 12.75H12.75M12.75 1.5L16.5 5.25M16.5 5.25L12.75 9M16.5 5.25H5.25"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                    <li class="box-icon w-32">
-                                        <a href="my-favorite.html" class="icon">
-                                            <svg width="18" height="16" viewBox="0 0 18 16" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M16.5 4.875C16.5 2.80417 14.7508 1.125 12.5933 1.125C10.9808 1.125 9.59583 2.06333 9 3.4025C8.40417 2.06333 7.01917 1.125 5.40583 1.125C3.25 1.125 1.5 2.80417 1.5 4.875C1.5 10.8917 9 14.875 9 14.875C9 14.875 16.5 10.8917 16.5 4.875Z"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                </ul>
-                                <div class="img-style">
-                                    <img class="lazyload" data-src="assets/images/car-list/car9.jpg"
-                                        src="assets/images/car-list/car9.jpg" alt="image">
-                                </div>
-                            </div>
-                            <div class="content">
-                                <div class="text-address">
-                                    <p class="text-color-3 font">Sedan</p>
-                                </div>
-                                <h5 class="link-style-1">
-                                    <a href="listing-detail-v1.html">2017 BMV X1 xDrive 20d xline</a>
-                                </h5>
-                                <div class="icon-box flex flex-wrap">
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-km1"></i>
-                                        <span>72,491 kms</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-diesel"></i>
-                                        <span>Diesel</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-automatic"></i>
-                                        <span>Automatic</span>
-                                    </div>
-                                </div>
-                                <div class="money fs-20 fw-5 lh-25 text-color-3">$73,000</div>
-                                <div class="days-box flex justify-space align-center">
-                                    <div class="img-author">
-                                        <img class="lazyload" data-src="assets/images/author/9.jpg"
-                                            src="assets/images/author/9.jpg" alt="image">
-                                        <span class="font text-color-2 fw-5">Nguyen, Shane</span>
-                                    </div>
-                                    <a href="listing-detail-v1.html" class="view-car">View car</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="box-car-list hv-one">
-                            <div class="image-group relative ">
-                                <div class="top flex-two">
-                                    <ul class="d-flex gap-8">
-                                        <li class="flag-tag success">Featured</li>
-                                        <li class="flag-tag style-1">
-                                            <div class="icon">
-                                                <svg width="16" height="13" viewBox="0 0 16 13" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M1.5 9L4.93933 5.56067C5.07862 5.42138 5.24398 5.31089 5.42597 5.2355C5.60796 5.16012 5.80302 5.12132 6 5.12132C6.19698 5.12132 6.39204 5.16012 6.57403 5.2355C6.75602 5.31089 6.92138 5.42138 7.06067 5.56067L10.5 9M9.5 8L10.4393 7.06067C10.5786 6.92138 10.744 6.81089 10.926 6.7355C11.108 6.66012 11.303 6.62132 11.5 6.62132C11.697 6.62132 11.892 6.66012 12.074 6.7355C12.256 6.81089 12.4214 6.92138 12.5607 7.06067L14.5 9M2.5 11.5H13.5C13.7652 11.5 14.0196 11.3946 14.2071 11.2071C14.3946 11.0196 14.5 10.7652 14.5 10.5V2.5C14.5 2.23478 14.3946 1.98043 14.2071 1.79289C14.0196 1.60536 13.7652 1.5 13.5 1.5H2.5C2.23478 1.5 1.98043 1.60536 1.79289 1.79289C1.60536 1.98043 1.5 2.23478 1.5 2.5V10.5C1.5 10.7652 1.60536 11.0196 1.79289 11.2071C1.98043 11.3946 2.23478 11.5 2.5 11.5ZM9.5 4H9.50533V4.00533H9.5V4ZM9.75 4C9.75 4.0663 9.72366 4.12989 9.67678 4.17678C9.62989 4.22366 9.5663 4.25 9.5 4.25C9.4337 4.25 9.37011 4.22366 9.32322 4.17678C9.27634 4.12989 9.25 4.0663 9.25 4C9.25 3.9337 9.27634 3.87011 9.32322 3.82322C9.37011 3.77634 9.4337 3.75 9.5 3.75C9.5663 3.75 9.62989 3.77634 9.67678 3.82322C9.72366 3.87011 9.75 3.9337 9.75 4Z"
-                                                        stroke="white" stroke-width="1.5" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </div>
-                                            6
-                                        </li>
-                                    </ul>
-                                    <div class="year flag-tag">2024</div>
-                                </div>
-                                <ul class="change-heart flex">
-                                    <li class="box-icon w-32">
-                                        <a data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom"
-                                            aria-controls="offcanvasBottom" class="icon">
-                                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M5.25 16.5L1.5 12.75M1.5 12.75L5.25 9M1.5 12.75H12.75M12.75 1.5L16.5 5.25M16.5 5.25L12.75 9M16.5 5.25H5.25"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                    <li class="box-icon w-32">
-                                        <a href="my-favorite.html" class="icon">
-                                            <svg width="18" height="16" viewBox="0 0 18 16" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M16.5 4.875C16.5 2.80417 14.7508 1.125 12.5933 1.125C10.9808 1.125 9.59583 2.06333 9 3.4025C8.40417 2.06333 7.01917 1.125 5.40583 1.125C3.25 1.125 1.5 2.80417 1.5 4.875C1.5 10.8917 9 14.875 9 14.875C9 14.875 16.5 10.8917 16.5 4.875Z"
-                                                    stroke="CurrentColor" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </a>
-                                    </li>
-                                </ul>
-                                <div class="img-style">
-                                    <img class="lazyload" data-src="assets/images/car-list/car10.jpg"
-                                        src="assets/images/car-list/car10.jpg" alt="image">
-                                </div>
-                            </div>
-                            <div class="content">
-                                <div class="text-address">
-                                    <p class="text-color-3 font">Sedan</p>
-                                </div>
-                                <h5 class="link-style-1">
-                                    <a href="listing-detail-v1.html">2017 BMV X1 xDrive 20d xline</a>
-                                </h5>
-                                <div class="icon-box flex flex-wrap">
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-km1"></i>
-                                        <span>72,491 kms</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-diesel"></i>
-                                        <span>Diesel</span>
-                                    </div>
-                                    <div class="icons flex-three">
-                                        <i class="icon-autodeal-automatic"></i>
-                                        <span>Automatic</span>
-                                    </div>
-                                </div>
-                                <div class="money fs-20 fw-5 lh-25 text-color-3">$73,000</div>
-                                <div class="days-box flex justify-space align-center">
-                                    <div class="img-author">
-                                        <img class="lazyload" data-src="assets/images/author/avt-cm1.jpg"
-                                            src="assets/images/author/avt-cm1.jpg" alt="image">
-                                        <span class="font text-color-2 fw-5">Nguyen, Shane</span>
-                                    </div>
-                                    <a href="listing-detail-v1.html" class="view-car">View car</a>
-                                </div>
-                            </div>
-                        </div>
+                        @endforelse
+                    </div>
 
-                    </div>
-                    <div class="themesflat-pagination pagination-style1 clearfix center">
-                        <ul>
-                            <li><a href="#" class="page-numbers style"><i class="far fa-angle-left"></i></a>
-                            </li>
-                            <li><a href="#" class="page-numbers">1</a></li>
-                            <li><a href="#" class="page-numbers">2</a></li>
-                            <li><a href="#" class="page-numbers current">3</a></li>
-                            <li><a href="#" class="page-numbers">4</a></li>
-                            <li><a href="#" class="page-numbers">...</a></li>
-                            <li><a href="#" class="page-numbers style"><i class="far fa-angle-right"></i></a>
-                            </li>
-                        </ul>
-                    </div>
+                    @if($cars->hasPages())
+                        <div class="themesflat-pagination pagination-style1 clearfix center">
+                            {{ $cars->links() }}
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>

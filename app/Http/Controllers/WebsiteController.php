@@ -20,10 +20,10 @@ class WebsiteController extends Controller
     public function index()
     {
         $cars = Car::with(['features', 'images'])
-                   ->active()
-                   ->orderBy('created_at', 'desc')
-                   ->limit(12)
-                   ->get();
+            ->active()
+            ->orderBy('created_at', 'desc')
+            ->limit(12)
+            ->get();
 
         return view('site.index', [
             'cars' => $cars,
