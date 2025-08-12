@@ -5364,7 +5364,6 @@
 }
 
 .contact-info {
-    border: 1px solid #ededed;
     border-radius: 16px;
     padding: 30px;
 }
@@ -12187,6 +12186,8 @@
 }
 .tf-testimonial .author-box {
     gap: 12px;
+    align-items: center;
+    justify-content: center;
 }
 .tf-testimonial .author-box .images {
     width: 60px;

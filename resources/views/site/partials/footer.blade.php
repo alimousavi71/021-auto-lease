@@ -69,40 +69,28 @@
                         <div class="footer-heading-mobie">
                             <h4>Contact Us</h4>
                         </div>
-                                                <div class="tf-collapse-content">
+                        <div class="tf-collapse-content">
                             <div class="contact-info">
                                 @if(isset($socialLinks['email']) && $socialLinks['email'])
-                                <p class="contact-item">
+                                <div class="contact-item">
                                     <i class="fas fa-envelope"></i>
                                     <a href="mailto:{{ $socialLinks['email'] }}">{{ $socialLinks['email'] }}</a>
-                                </p>
+                                </div>
                                 @endif
 
                                 @if(isset($socialLinks['tel']) && $socialLinks['tel'])
-                                <p class="contact-item">
+                                <div class="contact-item">
                                     <i class="fas fa-phone"></i>
                                     <a href="tel:{{ $socialLinks['tel'] }}">{{ $socialLinks['tel'] }}</a>
-                                </p>
+                                </div>
                                 @endif
 
                                 @if(isset($socialLinks['address']) && $socialLinks['address'])
-                                <p class="contact-item">
+                                <div class="contact-item">
                                     <i class="fas fa-map-marker-alt"></i>
                                     <span>{{ $socialLinks['address'] }}</span>
-                                </p>
-                                @endif
-
-                                <div class="social-media">
-                                    @if(isset($socialLinks['instagram']) && $socialLinks['instagram'])
-                                        <a href="{{ $socialLinks['instagram'] }}" class="social-link" target="_blank"><i class="fab fa-instagram"></i></a>
-                                    @endif
-                                    @if(isset($socialLinks['twitter']) && $socialLinks['twitter'])
-                                        <a href="{{ $socialLinks['twitter'] }}" class="social-link" target="_blank"><i class="fab fa-twitter"></i></a>
-                                    @endif
-                                    @if(isset($socialLinks['facebook']) && $socialLinks['facebook'])
-                                        <a href="{{ $socialLinks['facebook'] }}" class="social-link" target="_blank"><i class="fab fa-facebook"></i></a>
-                                    @endif
                                 </div>
+                                @endif
                             </div>
                         </div>
                     </div>

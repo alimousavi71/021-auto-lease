@@ -30,14 +30,22 @@ class SettingSeeder extends Seeder
                 [
                     'service_title' => 'Long-term Leasing',
                     'service_description' => 'Flexible long-term vehicle leasing options with competitive rates and comprehensive maintenance packages.',
+                    'service_icon' => 'fas fa-calendar-alt',
                 ],
                 [
                     'service_title' => 'Short-term Rental',
                     'service_description' => 'Daily, weekly, and monthly rental options for all your temporary transportation needs.',
+                    'service_icon' => 'fas fa-clock',
                 ],
                 [
                     'service_title' => 'Corporate Fleet',
                     'service_description' => 'Customized fleet solutions for businesses with special rates and dedicated support.',
+                    'service_icon' => 'fas fa-building',
+                ],
+                [
+                    'service_title' => 'Lease to Own',
+                    'service_description' => 'Flexible lease-to-own options with the opportunity to own the vehicle at the end of the lease.',
+                    'service_icon' => 'fas fa-handshake',
                 ],
             ],
 
@@ -49,13 +57,19 @@ class SettingSeeder extends Seeder
                     'comment' => 'Excellent service and amazing car selection. The leasing process was smooth and professional.',
                     'customer_name' => 'John Smith',
                     'customer_description' => 'Business Owner',
-                    'customer_avatar' => 'https://example.com/avatar1.jpg',
+                    'customer_avatar' => null,
                 ],
                 [
                     'comment' => 'Great experience with their rental service. Clean cars and fair pricing.',
                     'customer_name' => 'Sarah Johnson',
                     'customer_description' => 'Marketing Manager',
-                    'customer_avatar' => 'https://example.com/avatar2.jpg',
+                    'customer_avatar' => null,
+                ],
+                [
+                    'comment' => 'I had a great experience with their rental service. Clean cars and fair pricing.',
+                    'customer_name' => 'Jane Doe',
+                    'customer_description' => 'Software Engineer',
+                    'customer_avatar' => null,
                 ],
             ],
 

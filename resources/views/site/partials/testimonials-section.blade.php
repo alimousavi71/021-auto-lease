@@ -33,10 +33,9 @@
                                                         src="{{ $testimonial['customer_avatar'] }}"
                                                         alt="{{ $testimonial['customer_name'] ?? 'Customer' }} testimonial">
                                                 @else
-                                                    <img class="ls-is-cached lazyloaded"
-                                                        data-src="{{ asset('assets/images/author/avt-cm1.jpg') }}"
-                                                        src="{{ asset('assets/images/author/avt-cm1.jpg') }}"
-                                                        alt="{{ $testimonial['customer_name'] ?? 'Customer' }} testimonial">
+                                                    <div class="user-placeholder">
+                                                        <i class="fas fa-user"></i>
+                                                    </div>
                                                 @endif
                                             </div>
                                             <div class="content">

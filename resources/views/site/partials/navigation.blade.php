@@ -26,11 +26,21 @@
                             <nav class="main-menu show navbar-expand-md">
                                 <div class="navbar-collapse collapse clearfix" id="navbarSupportedContent">
                                     <ul class="navigation clearfix">
-                                        <li class="current"><a href="{{ route('site.index') }}">Home</a></li>
-                                        <li><a href="{{ route('cars.index') }}">Deals</a></li>
-                                        <li><a href="{{ route('site.about') }}">About</a></li>
-                                        <li><a href="{{ route('site.faq') }}">FAQ</a></li>
-                                        <li><a href="{{ route('site.index') }}/#testimonial">Testimonial</a></li>
+                                        <li class="{{ request()->routeIs('site.index') ? 'current' : '' }}">
+                                            <a href="{{ route('site.index') }}">Home</a>
+                                        </li>
+                                        <li class="{{ request()->routeIs('cars.*') ? 'current' : '' }}">
+                                            <a href="{{ route('cars.index') }}">Deals</a>
+                                        </li>
+                                        <li class="{{ request()->routeIs('site.about') ? 'current' : '' }}">
+                                            <a href="{{ route('site.about') }}">About</a>
+                                        </li>
+                                        <li class="{{ request()->routeIs('site.faq') ? 'current' : '' }}">
+                                            <a href="{{ route('site.faq') }}">FAQ</a>
+                                        </li>
+                                        <li class="{{ request()->is('*/#testimonial') ? 'current' : '' }}">
+                                            <a href="{{ route('site.index') }}/#testimonial">Testimonial</a>
+                                        </li>
                                     </ul>
                                 </div>
                             </nav>

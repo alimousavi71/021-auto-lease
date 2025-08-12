@@ -26,8 +26,8 @@
 
 <link rel="stylesheet" href="{{ asset('assets/font-awesome/css/all.min.css') }}">
 <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-<link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">
-<link rel="stylesheet" href="{{ asset('assets/css/ai.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/styles.css?v=' . time()) }}">
+<link rel="stylesheet" href="{{ asset('assets/css/ai.css?v=' . time()) }}">
 
 <!-- Favicon and Touch Icons -->
 <link rel="shortcut icon" href="{{ asset('assets/images/logo/Favicon.png') }}">
