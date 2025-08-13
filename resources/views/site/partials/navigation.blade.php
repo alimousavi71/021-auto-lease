@@ -1,5 +1,5 @@
 <!-- Main Header -->
-<header class="main-header style2">
+<header class="main-header {{ request()->routeIs('site.index') || request()->routeIs('cars.index') ? 'style2' : '' }}">
     <!-- Header Lower -->
     <div class="header-lower">
         <div class="container2">
@@ -26,20 +26,20 @@
                             <nav class="main-menu show navbar-expand-md">
                                 <div class="navbar-collapse collapse clearfix" id="navbarSupportedContent">
                                     <ul class="navigation clearfix">
-                                        <li class="{{ request()->routeIs('site.index') ? 'current' : '' }}">
+                                        <li class="{{ request()->path() == '/' ? 'current' : '' }}">
                                             <a href="{{ route('site.index') }}">Home</a>
                                         </li>
-                                        <li class="{{ request()->routeIs('cars.*') ? 'current' : '' }}">
+                                        <li class="{{ request()->path() == 'cars' || str_starts_with(request()->path(), 'cars/') ? 'current' : '' }}">
                                             <a href="{{ route('cars.index') }}">Deals</a>
                                         </li>
-                                        <li class="{{ request()->routeIs('site.about') ? 'current' : '' }}">
+                                        <li class="{{ request()->path() == 'about' ? 'current' : '' }}">
                                             <a href="{{ route('site.about') }}">About</a>
                                         </li>
-                                        <li class="{{ request()->routeIs('site.faq') ? 'current' : '' }}">
+                                        <li class="{{ request()->path() == 'faq' ? 'current' : '' }}">
                                             <a href="{{ route('site.faq') }}">FAQ</a>
                                         </li>
-                                        <li class="{{ request()->is('*/#testimonial') ? 'current' : '' }}">
-                                            <a href="{{ route('site.index') }}/#testimonial">Testimonial</a>
+                                        <li class="testimonial-nav-item">
+                                            <a href="{{ route('site.index') }}#testimonials" class="smooth-scroll">Testimonial</a>
                                         </li>
                                     </ul>
                                 </div>
@@ -81,7 +81,7 @@
                 <a href="/">
                     <svg width="200" height="40" viewBox="0 0 200 40" xmlns="http://www.w3.org/2000/svg">
                         <text x="10" y="28" font-family="Arial, sans-serif" font-size="24" font-weight="bold"
-                            fill="#000000">
+                            fill="#ffffff">
                             021Auto
                         </text>
                     </svg>

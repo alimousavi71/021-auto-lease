@@ -468,6 +468,62 @@
     color: #9ca3af;
 }
 
+/* Large car placeholder for detail pages */
+.car-placeholder-large {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 400px;
+    background: #f8f9fa;
+    color: #d1d5db;
+    text-align: center;
+    border: 2px dashed #d1d5db;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.car-placeholder-large i {
+    font-size: 4rem;
+    color: #d1d5db;
+    margin-bottom: 1rem;
+}
+
+.car-placeholder-large span {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #9ca3af;
+}
+
+.car-placeholder-large:hover {
+    background: #f1f3f4;
+    border-color: #9ca3af;
+}
+
+/* Small car placeholder for related cars */
+.car-placeholder-small {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 60px;
+    background: #f8f9fa;
+    color: #d1d5db;
+    border: 1px dashed #d1d5db;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.car-placeholder-small i {
+    font-size: 1.5rem;
+    color: #d1d5db;
+}
+
+.car-placeholder-small:hover {
+    background: #f1f3f4;
+    border-color: #9ca3af;
+}
+
 /* Responsive placeholder */
 @media (max-width: 768px) {
     .car-placeholder {
@@ -547,22 +603,92 @@
     }
 }
 
-/* Navigation Active State Styling */
-.navigation li.current a {
+/* Navigation Background and Button Fixes */
+/* Apply dark background to non-style2 pages */
+.main-header:not(.style2) .header-lower {
+    background-color: #24272c !important;
+}
+
+/* Make navigation text white on dark background */
+.main-header:not(.style2) .header-lower .main-menu .navigation > li > a {
+    color: #ffffff;
+}
+
+.main-header:not(.style2) .header-lower .header-account {
+    color: #ffffff !important;
+}
+
+/* Keep buttons orange on non-style2 pages */
+.main-header:not(.style2)
+    .header-lower
+    .header-account
+    .flat-bt-top
+    .sc-button {
+    border: 1px solid #ff7101 !important;
+}
+
+.main-header:not(.style2)
+    .header-lower
+    .header-account
+    .flat-bt-top
+    .sc-button
+    span,
+.main-header:not(.style2)
+    .header-lower
+    .header-account
+    .flat-bt-top
+    .sc-button
+    i {
     color: #ff7101 !important;
-    font-weight: 600;
 }
 
-.navigation li.current::before {
+/* Hover effects for buttons on non-style2 pages */
+.main-header:not(.style2)
+    .header-lower
+    .header-account
+    .flat-bt-top
+    .sc-button:hover {
     background-color: #ff7101 !important;
+    border-color: #ff7101 !important;
 }
 
-/* Mobile Navigation Active State */
-.mobile-menu .navigation li.current a {
+.main-header:not(.style2)
+    .header-lower
+    .header-account
+    .flat-bt-top
+    .sc-button:hover
+    span,
+.main-header:not(.style2)
+    .header-lower
+    .header-account
+    .flat-bt-top
+    .sc-button:hover
+    i {
+    color: #ffffff !important;
+}
+
+/* Mobile menu background fix */
+.mobile-menu {
+    background-color: #24272c !important;
+}
+
+.mobile-menu .navigation > li.current > a {
     color: #ff7101 !important;
-    font-weight: 600;
 }
 
-.mobile-menu .navigation li.current::before {
-    background-color: #ff7101 !important;
+/* Smooth scrolling styles */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Ensure testimonials section is properly positioned for smooth scrolling */
+#testimonials {
+    scroll-margin-top: 100px;
+}
+
+/* Mobile smooth scrolling adjustments */
+@media (max-width: 768px) {
+    #testimonials {
+        scroll-margin-top: 80px;
+    }
 }

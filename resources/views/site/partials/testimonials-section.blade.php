@@ -1,5 +1,5 @@
 <!-- Testimonials Section -->
-<section class="tf-section bg-1" id="testimonials">
+<section id="testimonials" class="tf-section bg-1">
     <div class="container">
         <div class="row">
             <div class="col-lg-12">

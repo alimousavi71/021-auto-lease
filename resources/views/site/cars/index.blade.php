@@ -86,10 +86,10 @@
                                                     </svg>
                                                 </a>
                                             </div>
-                                            <div class="button-search sc-btn-top">
-                                                <button type="submit" class="sc-button">
-                                                    <span>Find cars</span>
-                                                    <i class="far fa-search text-color-1"></i>
+                                            <div class="button-search">
+                                                <button type="submit" class="sc-button flex align-center justify-center">
+                                                    <span>Find</span>
+                                                    <i class="far fa-search"></i>
                                                 </button>
                                             </div>
                                         </div>

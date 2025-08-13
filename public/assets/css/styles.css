@@ -10,7 +10,7 @@
 @import "magnific-popup.css";
 @import "swiper-bundle.min.css";
 @import "nice-select.css";
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;family=Outfit:wght@100..900&amp;display=swap");
+/*@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;family=Outfit:wght@100..900&amp;display=swap");*/
 @import "bootstrap.css";
 /* Header
 -------------------------------------------------------------- */
@@ -393,7 +393,7 @@
 .main-header .main-menu .navigation > li:hover > a,
 .main-header .main-menu .navigation > li.current > a {
     opacity: 1;
-    color: #ff7101;
+    color: #ff7101 !important;
 }
 
 .main-header .main-menu .navigation > li > ul {
@@ -655,9 +655,9 @@
 }
 .mobile-menu .nav-logo {
     position: relative;
-    background: #ffffff;
+    background: #24272c;
     box-shadow: 0px 4px 26px 0px rgba(66, 71, 76, 0.08);
-    padding: 24px 20px;
+    padding: 18px 20px;
 }
 .mobile-menu .nav-logo img {
     max-width: 200px;
@@ -952,6 +952,7 @@
 }
 .mobile-menu .button-mobi-sell a {
     width: 100%;
+    margin-bottom: 10px;
 }
 
 .main-header .mobile-menu .menu-box .mCSB_scrollTools {
@@ -1051,6 +1052,8 @@
     -ms-transition: all 0.3s ease;
     -o-transition: all 0.3s ease;
     transition: all 0.3s ease;
+    border: 0px;
+    appearance: none;
 }
 .sc-button span {
     color: #ffffff;
@@ -6507,15 +6510,12 @@
 .slider.home9 .content {
     padding: 224px 0px 243px 0px;
 }
+
 .slider.home9 .content .heading {
     max-width: 600px;
     margin: 0 auto;
-    margin-bottom: 100px;
 }
-.slider.home9 .content .heading .sub-title2 {
-    margin-bottom: 10px;
-}
-.slider.home9 .content .heading h1 {
+å .slider.home9 .content .heading h1 {
     font-size: 70px;
     line-height: 70px;
 }

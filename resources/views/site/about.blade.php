@@ -15,7 +15,7 @@
                                         Leading online car buying and selling platform. helps users buy <br>
                                         cars that are right for them
                                     </p>
-                                    <a href="#" class="sc-button btn-svg">
+                                    <a href="{{  route('cars.index') }}" class="sc-button btn-svg">
                                         <span>Search for your favorite car</span>
                                         <i class="icon-autodeal-next"></i>
                                     </a>
