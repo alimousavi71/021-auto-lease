@@ -4,7 +4,6 @@
 <script src="{{ asset('assets/js/jquery.nice-select.min.js') }}"></script>
 <script src="{{ asset('assets/js/bootstrap.min.js') }}"></script>
 <script src="{{ asset('assets/js/plugin.js') }}"></script>
-<script src="{{ asset('assets/js/switcher.html') }}"></script>
 <script src="{{ asset('assets/js/shortcodes.js') }}"></script>
 <script src="{{ asset('assets/js/main.js') }}"></script>
 <script src="{{ asset('assets/js/sibforms.js') }}" defer></script>

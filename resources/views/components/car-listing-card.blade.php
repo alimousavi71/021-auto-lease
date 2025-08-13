@@ -28,11 +28,20 @@
 
         <div class="img-style">
             <a href="{{ $detailUrl ?? '#' }}">
-                @if(!empty($imageUrl) && file_exists(public_path($imageUrl)))
-                    <img class="lazyload"
-                        data-src="{{ asset($imageUrl) }}"
-                        src="{{ asset($imageUrl) }}"
-                        alt="{{ $title ?? 'Car' }} - Car Listing Image">
+                @if(!empty($imageUrl))
+                    @if(str_starts_with($imageUrl, 'storage/'))
+                        {{-- For uploaded images from storage --}}
+                        <img class="lazyload"
+                            data-src="{{ asset('storage/' . str_replace('storage/', '', $imageUrl)) }}"
+                            src="{{ asset('storage/' . str_replace('storage/', '', $imageUrl)) }}"
+                            alt="{{ $title ?? 'Car' }} - Car Listing Image">
+                    @else
+                        {{-- For default images from assets --}}
+                        <img class="lazyload"
+                            data-src="{{ asset($imageUrl) }}"
+                            src="{{ asset($imageUrl) }}"
+                            alt="{{ $title ?? 'Car' }} - Car Listing Image">
+                    @endif
                 @else
                     <div class="car-placeholder">
                         <i class="fas fa-car"></i>
