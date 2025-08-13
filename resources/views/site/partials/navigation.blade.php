@@ -26,16 +26,16 @@
                             <nav class="main-menu show navbar-expand-md">
                                 <div class="navbar-collapse collapse clearfix" id="navbarSupportedContent">
                                     <ul class="navigation clearfix">
-                                        <li class="{{ request()->path() == '/' ? 'current' : '' }}">
+                                        <li class="{{ request()->routeIs('site.index') ? 'current' : '' }}">
                                             <a href="{{ route('site.index') }}">Home</a>
                                         </li>
-                                        <li class="{{ request()->path() == 'cars' || str_starts_with(request()->path(), 'cars/') ? 'current' : '' }}">
+                                        <li class="{{ request()->routeIs('cars.*') ? 'current' : '' }}">
                                             <a href="{{ route('cars.index') }}">Deals</a>
                                         </li>
-                                        <li class="{{ request()->path() == 'about' ? 'current' : '' }}">
+                                        <li class="{{ request()->routeIs('site.about') ? 'current' : '' }}">
                                             <a href="{{ route('site.about') }}">About</a>
                                         </li>
-                                        <li class="{{ request()->path() == 'faq' ? 'current' : '' }}">
+                                        <li class="{{ request()->routeIs('site.faq') ? 'current' : '' }}">
                                             <a href="{{ route('site.faq') }}">FAQ</a>
                                         </li>
                                         <li class="testimonial-nav-item">

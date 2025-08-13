@@ -603,6 +603,26 @@
     }
 }
 
+/* Navigation Active State Styling */
+.navigation li.current a {
+    color: #ff7101 !important;
+    font-weight: 600;
+}
+
+.navigation li.current::before {
+    background-color: #ff7101 !important;
+}
+
+/* Mobile Navigation Active State */
+.mobile-menu .navigation li.current a {
+    color: #ff7101 !important;
+    font-weight: 600;
+}
+
+.mobile-menu .navigation li.current::before {
+    background-color: #ff7101 !important;
+}
+
 /* Navigation Background and Button Fixes */
 /* Apply dark background to non-style2 pages */
 .main-header:not(.style2) .header-lower {
@@ -611,7 +631,7 @@
 
 /* Make navigation text white on dark background */
 .main-header:not(.style2) .header-lower .main-menu .navigation > li > a {
-    color: #ffffff;
+    color: #ffffff !important;
 }
 
 .main-header:not(.style2) .header-lower .header-account {
@@ -672,6 +692,10 @@
     background-color: #24272c !important;
 }
 
+.mobile-menu .navigation > li > a {
+    color: #ffffff !important;
+}
+
 .mobile-menu .navigation > li.current > a {
     color: #ff7101 !important;
 }
@@ -691,4 +715,24 @@ html {
     #testimonials {
         scroll-margin-top: 80px;
     }
+}
+
+/* Mobile menu buttons */
+.mobile-menu .button-mobi-sell .sc-button {
+    border: 1px solid #ff7101 !important;
+    color: #ff7101 !important;
+}
+
+.mobile-menu .button-mobi-sell .sc-button span,
+.mobile-menu .button-mobi-sell .sc-button i {
+    color: #ff7101 !important;
+}
+
+.mobile-menu .button-mobi-sell .sc-button:hover {
+    background-color: #ff7101 !important;
+}
+
+.mobile-menu .button-mobi-sell .sc-button:hover span,
+.mobile-menu .button-mobi-sell .sc-button:hover i {
+    color: #ffffff !important;
 }
