@@ -631,7 +631,7 @@
 
 /* Make navigation text white on dark background */
 .main-header:not(.style2) .header-lower .main-menu .navigation > li > a {
-    color: #ffffff !important;
+    color: #ffffff;
 }
 
 .main-header:not(.style2) .header-lower .header-account {
