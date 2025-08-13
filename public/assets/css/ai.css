@@ -638,6 +638,42 @@
     color: #ffffff !important;
 }
 
+/* Logo styling for navigation and footer */
+.logo img {
+    max-height: 40px;
+    width: auto;
+    display: block;
+}
+
+.nav-logo img {
+    max-height: 40px;
+    width: auto;
+    display: block;
+}
+
+.logo-footer img {
+    max-height: 40px;
+    width: auto;
+    display: block;
+}
+
+/* Responsive logo sizing */
+@media (max-width: 768px) {
+    .logo img,
+    .nav-logo img,
+    .logo-footer img {
+        max-height: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo img,
+    .nav-logo img,
+    .logo-footer img {
+        max-height: 30px;
+    }
+}
+
 /* Keep buttons orange on non-style2 pages */
 .main-header:not(.style2)
     .header-lower

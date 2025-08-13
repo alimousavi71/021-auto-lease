@@ -103,12 +103,8 @@
             <div class="row">
                 <div class="col-lg-4 col-md-12">
                     <div class="logo-footer style box-1">
-                        <a href="index-2.html">
-                            <svg width="200" height="40" viewBox="0 0 200 40" xmlns="http://www.w3.org/2000/svg">
-                                <text x="10" y="28" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#ffffff">
-                                    021Auto
-                                </text>
-                            </svg>
+                        <a href="{{ route('site.index') }}">
+                            <img src="{{ asset('assets/images/logo/logo.png') }}" alt="021 AUTO LEASING" width="200" height="40">
                         </a>
                     </div>
                 </div>
