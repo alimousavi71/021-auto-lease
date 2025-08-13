@@ -30,7 +30,7 @@
                                             :due-at-signing="$car->due_at_signing"
                                             :term-months="$car->term_months"
                                             :mileage="$car->miles_per_year"
-                                            :image-url="$car->images->first() ? $car->images->first()->image_path : 'assets/images/car/car.jpg'"
+                                            :image-url="$car->images->first() ? $car->images->first()->image_path : null"
                                             :detail-url="route('cars.show', $car->slug)"
                                             :whatsapp-number="1234567890"
                                             :image-count="$car->images->count()"
