@@ -16,7 +16,13 @@ class CrispSettingSeeder extends Seeder
         // Add Crisp website ID setting if it doesn't exist
         Setting::updateOrCreate(
             ['key' => SettingKey::CRISP_WEBSITE_ID],
-            ['value' => '']
+            ['value' => '38ac3621-7887-489c-9eae-56d245934e4b']
+        );
+
+        // Add Crisp enabled setting if it doesn't exist
+        Setting::updateOrCreate(
+            ['key' => SettingKey::CRISP_ENABLED],
+            ['value' => true]
         );
     }
 }

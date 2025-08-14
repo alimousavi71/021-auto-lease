@@ -169,4 +169,9 @@ class CachedSettingService
     {
         return $this->get(SettingKey::CRISP_WEBSITE_ID, '');
     }
+
+    public function getCrispEnabled(): bool
+    {
+        return (bool) $this->get(SettingKey::CRISP_ENABLED, false);
+    }
 }

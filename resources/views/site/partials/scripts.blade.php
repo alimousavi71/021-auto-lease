@@ -34,7 +34,7 @@
 @yield('scripts')
 
 <!-- Crisp Chat Integration -->
-@if($crispWebsiteId)
+@if($crispEnabled && $crispWebsiteId)
 <script type="text/javascript">
     window.$crisp=[];
     window.CRISP_WEBSITE_ID="{{ $crispWebsiteId }}";
