@@ -4,6 +4,156 @@
 @section('description', $page->meta_description)
 @section('keywords', $page->meta_keywords)
 
+@push('styles')
+<style>
+/* Page Content Styling */
+.page-content-dynamic {
+    padding: 2rem 0;
+    line-height: 1.6;
+    color: #333;
+}
+
+.page-content-dynamic h1,
+.page-content-dynamic h2,
+.page-content-dynamic h3,
+.page-content-dynamic h4,
+.page-content-dynamic h5,
+.page-content-dynamic h6 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: #24272c;
+    font-weight: 600;
+}
+
+.page-content-dynamic h1 {
+    font-size: 2.5rem;
+    border-bottom: 2px solid #dda93b;
+    padding-bottom: 0.5rem;
+}
+
+.page-content-dynamic h2 {
+    font-size: 2rem;
+    color: #dda93b;
+}
+
+.page-content-dynamic h3 {
+    font-size: 1.5rem;
+}
+
+.page-content-dynamic h4 {
+    font-size: 1.25rem;
+}
+
+.page-content-dynamic p {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.page-content-dynamic ul,
+.page-content-dynamic ol {
+    margin-bottom: 1rem;
+    padding-left: 2rem;
+}
+
+.page-content-dynamic li {
+    margin-bottom: 0.5rem;
+}
+
+.page-content-dynamic a {
+    color: #dda93b;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.page-content-dynamic a:hover {
+    color: #e65a00;
+    text-decoration: underline;
+}
+
+.page-content-dynamic blockquote {
+    border-left: 4px solid #dda93b;
+    padding-left: 1rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    color: #666;
+}
+
+.page-content-dynamic code {
+    background: #f8f9fa;
+    padding: 0.2rem 0.4rem;
+    border-radius: 3px;
+    font-family: "Courier New", monospace;
+    font-size: 0.9rem;
+}
+
+.page-content-dynamic pre {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 5px;
+    overflow-x: auto;
+    margin: 1rem 0;
+}
+
+.page-content-dynamic pre code {
+    background: none;
+    padding: 0;
+}
+
+/* Responsive page content */
+@media (max-width: 768px) {
+    .page-content-dynamic {
+        padding: 1.5rem 0;
+    }
+
+    .page-content-dynamic h1 {
+        font-size: 2rem;
+    }
+
+    .page-content-dynamic h2 {
+        font-size: 1.75rem;
+    }
+
+    .page-content-dynamic h3 {
+        font-size: 1.25rem;
+    }
+
+    .page-content-dynamic h4 {
+        font-size: 1.1rem;
+    }
+
+    .page-content-dynamic p {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-content-dynamic {
+        padding: 1rem 0;
+    }
+
+    .page-content-dynamic h1 {
+        font-size: 1.75rem;
+    }
+
+    .page-content-dynamic h2 {
+        font-size: 1.5rem;
+    }
+
+    .page-content-dynamic h3 {
+        font-size: 1.2rem;
+    }
+
+    .page-content-dynamic h4 {
+        font-size: 1rem;
+    }
+
+    .page-content-dynamic p {
+        font-size: 0.9rem;
+    }
+}
+</style>
+@endpush
+
 @section('content')
 <section class="flat-title">
     <div class="container2">
@@ -47,7 +197,7 @@
             </div>
 
             <div class="col-lg-12">
-                <div class="page-content">
+                <div class="page-content-dynamic">
                     {!! $page->content !!}
                 </div>
             </div>

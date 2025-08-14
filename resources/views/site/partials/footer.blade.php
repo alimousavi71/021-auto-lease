@@ -3,62 +3,54 @@
     <div class="container">
         <div class="footer-main">
             <div class="row">
+                                @if(isset($footerMenu['about']))
                 <!-- About Section -->
                 <div class="col-lg-3 col-md-6 col-sm-6 col-12">
                     <div class="widget widget-menu footer-col-block">
                         <div class="footer-heading-desktop">
-                            <h4>About 021 Auto Leasing</h4>
-                        </div>
-                        <div class="footer-heading-mobie">
-                            <h4>About 021 Auto Leasing</h4>
+                            <h4>{{ $footerMenu['about']['title'] }}</h4>
                         </div>
                         <ul class="box-menu tf-collapse-content">
-                            <li><a href="#">About Us</a></li>
-                            <li><a href="#">Our Story</a></li>
-                            <li><a href="#">Careers</a></li>
-                            <li><a href="#">News & Press</a></li>
-                            <li><a href="#">Investors</a></li>
+                            @foreach($footerMenu['about']['links'] as $link)
+                                <li><a href="{{ $link['url'] }}">{{ $link['text'] }}</a></li>
+                            @endforeach
                         </ul>
                     </div>
                 </div>
+                @endif
 
+                @if(isset($footerMenu['services']))
                 <!-- Services Section -->
                 <div class="col-lg-3 col-md-6 col-sm-6 col-12">
                     <div class="widget widget-menu footer-col-block">
                         <div class="footer-heading-desktop">
-                            <h4>Services</h4>
-                        </div>
-                        <div class="footer-heading-mobie">
-                            <h4>Services</h4>
+                            <h4>{{ $footerMenu['services']['title'] }}</h4>
                         </div>
                         <ul class="box-menu tf-collapse-content">
-                            <li><a href="#">Browse Inventory</a></li>
-                            <li><a href="#">Get Trade-in Value</a></li>
-                            <li><a href="#">Apply for Financing</a></li>
-                            <li><a href="#">Schedule Service</a></li>
-                            <li><a href="#">Vehicle History</a></li>
+                            @foreach($footerMenu['services']['links'] as $link)
+                                <li><a href="{{ $link['url'] }}">{{ $link['text'] }}</a></li>
+                            @endforeach
                         </ul>
                     </div>
                 </div>
+                @endif
 
+                @if(isset($footerMenu['support']))
                 <!-- Support Section -->
                 <div class="col-lg-3 col-md-6 col-sm-6 col-12">
                     <div class="widget widget-menu footer-col-block">
                         <div class="footer-heading-desktop">
-                            <h4>Support</h4>
-                        </div>
-                        <div class="footer-heading-mobie">
-                            <h4>Support</h4>
+                            <h4>{{ $footerMenu['support']['title'] }}</h4>
                         </div>
                         <ul class="box-menu tf-collapse-content">
-                            <li><a href="#">Help Center</a></li>
-                            <li><a href="#">FAQ</a></li>
-                            <li><a href="#">Contact Support</a></li>
-                            <li><a href="#">Terms & Conditions</a></li>
-                            <li><a href="#">Privacy Policy</a></li>
+                            @foreach($footerMenu['support']['links'] as $link)
+                                <li><a href="{{ $link['url'] }}">{{ $link['text'] }}</a></li>
+                            @endforeach
+                            <li><a href="{{ route('site.testimonials') }}">Testimonials</a></li>
                         </ul>
                     </div>
                 </div>
+                @endif
 
                 <!-- Contact Section -->
                 <div class="col-lg-3 col-md-6 col-sm-6 col-12">

@@ -33,6 +33,7 @@ class SettingsComposer
             'testimonials' => $this->settingService->getTestimonials(),
             'crispWebsiteId' => $this->settingService->getCrispWebsiteId(),
             'crispEnabled' => $this->settingService->getCrispEnabled(),
+            'footerMenu' => $this->settingService->getFooterMenu(),
         ]);
     }
 }

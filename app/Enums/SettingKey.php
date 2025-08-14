@@ -34,6 +34,9 @@ enum SettingKey: string
     case CRISP_WEBSITE_ID = 'crisp_website_id';
     case CRISP_ENABLED = 'crisp_enabled';
 
+    // Footer Management
+    case FOOTER_MENU = 'footer_menu';
+
     /**
      * Get all enum values as an array
      */
@@ -64,6 +67,7 @@ enum SettingKey: string
             self::SOCIAL_LINKS => 'Social Links',
             self::CRISP_WEBSITE_ID => 'Crisp Website ID',
             self::CRISP_ENABLED => 'Crisp Enabled',
+            self::FOOTER_MENU => 'Footer Menu',
         };
     }
 }

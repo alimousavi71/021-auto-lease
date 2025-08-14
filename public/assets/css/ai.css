@@ -81,7 +81,7 @@
 }
 
 .car-title a:hover {
-    color: #ff7101;
+    color: #dda93b;
 }
 
 /* Responsive Design */
@@ -121,7 +121,7 @@
 }
 
 .view-car-btn,
-.whatsapp-btn {
+.chat-now-btn {
     flex: 1;
     display: flex;
     align-items: center;
@@ -138,42 +138,43 @@
 }
 
 .view-car-btn:hover,
-.whatsapp-btn:hover {
+.chat-now-btn:hover {
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .view-car-btn:hover span,
-.whatsapp-btn:hover span {
+.chat-now-btn:hover span {
     transform: translateX(2px);
 }
 
-.view-car-btn.btn-primary {
-    background: #1a73e8;
+.view-car-btn.btn-black {
+    background: #000000;
     color: white;
 }
 
-.view-car-btn.btn-primary:hover {
-    background: #1557b0;
+.view-car-btn.btn-black:hover {
+    background: #333333;
 }
 
-.whatsapp-btn.btn-whatsapp {
-    background: #25d366;
-    color: white;
+.chat-now-btn.btn-yellow {
+    background: #ddaa3a;
+    color: #000000;
 }
 
-.whatsapp-btn.btn-whatsapp:hover {
-    background: #1ea952;
+.chat-now-btn.btn-yellow:hover {
+    background: #c99a2e;
+    color: #000000;
 }
 
 .view-car-btn i,
-.whatsapp-btn i {
+.chat-now-btn i {
     font-size: 0.875rem;
     transition: transform 0.3s ease;
 }
 
 .view-car-btn span,
-.whatsapp-btn span {
+.chat-now-btn span {
     transition: transform 0.3s ease;
 }
 
@@ -184,13 +185,13 @@
     }
 
     .view-car-btn,
-    .whatsapp-btn {
+    .chat-now-btn {
         padding: 0.625rem 0.875rem;
         font-size: 0.8rem;
     }
 
     .view-car-btn i,
-    .whatsapp-btn i {
+    .chat-now-btn i {
         font-size: 0.8rem;
     }
 }
@@ -201,13 +202,13 @@
     }
 
     .view-car-btn,
-    .whatsapp-btn {
+    .chat-now-btn {
         padding: 0.5rem 0.75rem;
         font-size: 0.75rem;
     }
 
     .view-car-btn i,
-    .whatsapp-btn i {
+    .chat-now-btn i {
         font-size: 0.75rem;
     }
 }
@@ -271,7 +272,7 @@
 
 .contact-info .contact-item i {
     font-size: 1.25rem;
-    color: #ff7101;
+    color: #dda93b;
     width: 1.5rem;
     text-align: center;
 }
@@ -328,7 +329,7 @@
 }
 
 .contact-item i {
-    color: #ff7101;
+    color: #dda93b;
     font-size: 1rem;
     width: 1.25rem;
     text-align: center;
@@ -342,7 +343,7 @@
 }
 
 .contact-item a:hover {
-    color: #ff7101;
+    color: #dda93b;
 }
 
 .contact-item span {
@@ -605,22 +606,22 @@
 
 /* Navigation Active State Styling */
 .navigation li.current a {
-    color: #ff7101 !important;
+    color: #dda93b !important;
     font-weight: 600;
 }
 
 .navigation li.current::before {
-    background-color: #ff7101 !important;
+    background-color: #dda93b !important;
 }
 
 /* Mobile Navigation Active State */
 .mobile-menu .navigation li.current a {
-    color: #ff7101 !important;
+    color: #dda93b !important;
     font-weight: 600;
 }
 
 .mobile-menu .navigation li.current::before {
-    background-color: #ff7101 !important;
+    background-color: #dda93b !important;
 }
 
 /* Navigation Background and Button Fixes */
@@ -680,7 +681,7 @@
     .header-account
     .flat-bt-top
     .sc-button {
-    border: 1px solid #ff7101 !important;
+    border: 1px solid #dda93b !important;
 }
 
 .main-header:not(.style2)
@@ -695,7 +696,7 @@
     .flat-bt-top
     .sc-button
     i {
-    color: #ff7101 !important;
+    color: #dda93b !important;
 }
 
 /* Hover effects for buttons on non-style2 pages */
@@ -704,8 +705,8 @@
     .header-account
     .flat-bt-top
     .sc-button:hover {
-    background-color: #ff7101 !important;
-    border-color: #ff7101 !important;
+    background-color: #dda93b !important;
+    border-color: #dda93b !important;
 }
 
 .main-header:not(.style2)
@@ -733,7 +734,7 @@
 }
 
 .mobile-menu .navigation > li.current > a {
-    color: #ff7101 !important;
+    color: #dda93b !important;
 }
 
 /* Smooth scrolling styles */
@@ -755,17 +756,17 @@ html {
 
 /* Mobile menu buttons */
 .mobile-menu .button-mobi-sell .sc-button {
-    border: 1px solid #ff7101 !important;
-    color: #ff7101 !important;
+    border: 1px solid #dda93b !important;
+    color: #dda93b !important;
 }
 
 .mobile-menu .button-mobi-sell .sc-button span,
 .mobile-menu .button-mobi-sell .sc-button i {
-    color: #ff7101 !important;
+    color: #dda93b !important;
 }
 
 .mobile-menu .button-mobi-sell .sc-button:hover {
-    background-color: #ff7101 !important;
+    background-color: #dda93b !important;
 }
 
 .mobile-menu .button-mobi-sell .sc-button:hover span,
@@ -802,13 +803,13 @@ html {
 }
 
 .flat-toggle.style-2 .toggle-title.active .btn-toggle .toggle-icon {
-    color: #ff7101;
+    color: #dda93b;
     transform: rotate(180deg);
 }
 
 .flat-toggle.style-2.activ {
-    background-color: rgba(255, 113, 1, 0.06);
-    border: 1px solid rgba(255, 113, 1, 0.06);
+    background-color: #f9f9f9;
+    border: 1px solid #dddddd;
 }
 
 /* RTL Support for FAQ toggle */
@@ -823,7 +824,7 @@ html {
 }
 
 .dark-theme .flat-toggle.style-2 .toggle-title.active .btn-toggle .toggle-icon {
-    color: #ff7101;
+    color: #dda93b;
 }
 
 /* Responsive FAQ toggle */
@@ -863,148 +864,187 @@ html {
     }
 }
 
-/* Page Content Styling */
-.page-content {
-    padding: 2rem 0;
+/* Testimonial Page Styles */
+.testimonial-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    height: 100%;
+    border: 1px solid #f1f3f4;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.testimonial-content {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.testimonial-text {
+    font-size: 1rem;
     line-height: 1.6;
     color: #333;
-}
-
-.page-content h1,
-.page-content h2,
-.page-content h3,
-.page-content h4,
-.page-content h5,
-.page-content h6 {
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-    color: #24272c;
-    font-weight: 600;
-}
-
-.page-content h1 {
-    font-size: 2.5rem;
-    border-bottom: 2px solid #ff7101;
-    padding-bottom: 0.5rem;
-}
-
-.page-content h2 {
-    font-size: 2rem;
-    color: #ff7101;
-}
-
-.page-content h3 {
-    font-size: 1.5rem;
-}
-
-.page-content h4 {
-    font-size: 1.25rem;
-}
-
-.page-content p {
-    margin-bottom: 1rem;
-    font-size: 1rem;
-}
-
-.page-content ul,
-.page-content ol {
-    margin-bottom: 1rem;
-    padding-left: 2rem;
-}
-
-.page-content li {
-    margin-bottom: 0.5rem;
-}
-
-.page-content a {
-    color: #ff7101;
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.page-content a:hover {
-    color: #e65a00;
-    text-decoration: underline;
-}
-
-.page-content blockquote {
-    border-left: 4px solid #ff7101;
-    padding-left: 1rem;
-    margin: 1.5rem 0;
+    margin: 0;
+    padding-top: 1rem;
     font-style: italic;
-    color: #666;
 }
 
-.page-content code {
-    background: #f8f9fa;
-    padding: 0.2rem 0.4rem;
-    border-radius: 3px;
-    font-family: "Courier New", monospace;
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f1f3f4;
+}
+
+.author-avatar {
+    flex-shrink: 0;
+}
+
+.avatar-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #dda93b;
+}
+
+.author-info {
+    flex: 1;
+}
+
+.author-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #24272c;
+    margin: 0 0 0.25rem 0;
+}
+
+.author-position {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 0 0 0.25rem 0;
+    font-weight: 500;
+}
+
+.author-company {
+    font-size: 0.85rem;
+    color: #888;
+    margin: 0 0 0.5rem 0;
+}
+
+.rating {
+    display: flex;
+    gap: 2px;
+}
+
+.rating .fas.fa-star {
     font-size: 0.9rem;
 }
 
-.page-content pre {
-    background: #f8f9fa;
-    padding: 1rem;
-    border-radius: 5px;
-    overflow-x: auto;
-    margin: 1rem 0;
+.rating .fas.fa-star.filled {
+    color: #dda93b;
 }
 
-.page-content pre code {
-    background: none;
-    padding: 0;
+.rating .fas.fa-star.empty {
+    color: #ddd;
 }
 
-/* Responsive page content */
+.section-description {
+    font-size: 1.1rem;
+    color: #666;
+    margin-top: 1rem;
+    line-height: 1.6;
+}
+
+.no-testimonials {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.no-testimonials-content {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.no-testimonials-content i {
+    font-size: 4rem;
+    color: #ddd;
+    margin-bottom: 1.5rem;
+}
+
+.no-testimonials-content h3 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+.no-testimonials-content p {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Responsive testimonial cards */
 @media (max-width: 768px) {
-    .page-content {
-        padding: 1.5rem 0;
+    .testimonial-card {
+        padding: 1.5rem;
     }
 
-    .page-content h1 {
-        font-size: 2rem;
-    }
-
-    .page-content h2 {
-        font-size: 1.75rem;
-    }
-
-    .page-content h3 {
-        font-size: 1.25rem;
-    }
-
-    .page-content h4 {
-        font-size: 1.1rem;
-    }
-
-    .page-content p {
+    .testimonial-text {
         font-size: 0.95rem;
+    }
+
+    .author-name {
+        font-size: 1rem;
+    }
+
+    .author-position {
+        font-size: 0.85rem;
+    }
+
+    .author-company {
+        font-size: 0.8rem;
+    }
+
+    .section-description {
+        font-size: 1rem;
     }
 }
 
 @media (max-width: 480px) {
-    .page-content {
-        padding: 1rem 0;
+    .testimonial-card {
+        padding: 1.25rem;
     }
 
-    .page-content h1 {
-        font-size: 1.75rem;
-    }
-
-    .page-content h2 {
-        font-size: 1.5rem;
-    }
-
-    .page-content h3 {
-        font-size: 1.2rem;
-    }
-
-    .page-content h4 {
-        font-size: 1rem;
-    }
-
-    .page-content p {
+    .testimonial-text {
         font-size: 0.9rem;
+    }
+
+    .author-avatar {
+        width: 50px;
+        height: 50px;
+    }
+
+    .avatar-img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .author-name {
+        font-size: 0.95rem;
+    }
+
+    .author-position {
+        font-size: 0.8rem;
+    }
+
+    .author-company {
+        font-size: 0.75rem;
     }
 }

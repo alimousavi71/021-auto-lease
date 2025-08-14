@@ -17,15 +17,6 @@
 
 <div class="box-car-list hv-one {{ $extraClass ?? '' }}">
     <div class="image-group relative">
-        <div class="top flex-two">
-            <ul class="d-flex gap-8">
-                @if($isFeatured ?? false)
-                    <li class="flag-tag success">Featured</li>
-                @endif
-            </ul>
-            <div class="year flag-tag">{{ $year ?? 'N/A' }}</div>
-        </div>
-
         <div class="img-style">
             <a href="{{ $detailUrl ?? '#' }}">
                 @if(!empty($imageUrl))
@@ -86,14 +77,14 @@
         </div>
 
         <div class="action-buttons flex justify-space align-center gap-10">
-            <a href="{{ $detailUrl ?? '#' }}" class="view-car-btn btn-primary">
+            <a href="{{ $detailUrl ?? '#' }}" class="view-car-btn btn-black">
                 <i class="fas fa-eye"></i>
                 <span>View Car</span>
             </a>
-            <a href="https://wa.me/{{ $whatsappNumber ?? '1234567890' }}" class="whatsapp-btn btn-whatsapp">
-                <i class="fab fa-whatsapp"></i>
-                <span>WhatsApp Call</span>
-            </a>
+            <button type="button" class="chat-now-btn btn-yellow" onclick="copyCarNameAndChat('{{ $title ?? 'Car Model' }}')">
+                <i class="fas fa-comments"></i>
+                <span>Chat Now</span>
+            </button>
         </div>
     </div>
 </div>

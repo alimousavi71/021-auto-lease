@@ -32,8 +32,8 @@
                                         <li class="{{ request()->routeIs('site.faq') ? 'current' : '' }}">
                                             <a href="{{ route('site.faq') }}">FAQ</a>
                                         </li>
-                                        <li class="testimonial-nav-item">
-                                            <a href="{{ route('site.index') }}#testimonials" class="smooth-scroll">Testimonial</a>
+                                        <li class="{{ request()->routeIs('site.testimonials') ? 'current' : '' }}">
+                                            <a href="{{ route('site.testimonials') }}">Testimonials</a>
                                         </li>
                                     </ul>
                                 </div>

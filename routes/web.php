@@ -5,15 +5,17 @@ use App\Http\Controllers\CreditApplicationController;
 use App\Http\Controllers\FileDownloadController;
 use App\Http\Controllers\FreeQuoteRequestController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\TestimonialController;
 use App\Http\Controllers\WebsiteController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [WebsiteController::class, 'index'])->name('site.index');
 Route::get('/about', [WebsiteController::class, 'about'])->name('site.about');
 Route::get('/faq', [WebsiteController::class, 'faq'])->name('site.faq');
+Route::get('/testimonials', [TestimonialController::class, 'index'])->name('site.testimonials');
 
 // Page routes - this should be placed before other routes to avoid conflicts
-Route::get('/{slug}', [PageController::class, 'show'])->name('page.show')->where('slug', '^(?!admin|cars|credit-application|free-quote-request|refresh-captcha).*$');
+Route::get('/{slug}', [PageController::class, 'show'])->name('page.show')->where('slug', '^(?!admin|cars|credit-application|free-quote-request|testimonials|refresh-captcha).*$');
 
 // Car routes for frontend
 Route::get('/cars', [CarController::class, 'index'])->name('cars.index');

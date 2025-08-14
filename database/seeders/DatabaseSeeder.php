@@ -30,6 +30,7 @@ class DatabaseSeeder extends Seeder
             CreditApplicationSeeder::class,
             FreeQuoteRequestSeeder::class,
             PageSeeder::class,
+            FooterMenuSeeder::class,
         ]);
     }
 }
