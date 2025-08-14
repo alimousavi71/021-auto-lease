@@ -24,6 +24,8 @@ class MetaSettings extends Page implements HasForms
 
     protected static ?string $navigationGroup = 'Settings';
 
+    protected static ?int $navigationSort = 100;
+
     protected static ?string $title = 'Meta Settings';
 
     protected static ?string $navigationLabel = 'Meta Settings';

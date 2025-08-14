@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CarController;
+use App\Http\Controllers\CreditApplicationController;
 use App\Http\Controllers\WebsiteController;
 use Illuminate\Support\Facades\Route;
 
@@ -11,3 +12,12 @@ Route::get('/faq', [WebsiteController::class, 'faq'])->name('site.faq');
 // Car routes for frontend
 Route::get('/cars', [CarController::class, 'index'])->name('cars.index');
 Route::get('/cars/{slug}', [CarController::class, 'show'])->name('cars.show');
+
+// Credit Application routes
+Route::get('/credit-application', [CreditApplicationController::class, 'index'])->name('credit-application.index');
+Route::post('/credit-application', [CreditApplicationController::class, 'store'])->name('credit-application.store');
+
+// CAPTCHA refresh route
+Route::get('/refresh-captcha', function() {
+    return response()->json(['captcha_img' => captcha_img('clean')]);
+})->name('refresh-captcha');

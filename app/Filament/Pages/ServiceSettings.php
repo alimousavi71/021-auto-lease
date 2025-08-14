@@ -24,6 +24,8 @@ class ServiceSettings extends Page implements HasForms
 
     protected static ?string $navigationGroup = 'Settings';
 
+    protected static ?int $navigationSort = 101;
+
     protected static ?string $title = 'Service Settings';
 
     protected static ?string $navigationLabel = 'Services';

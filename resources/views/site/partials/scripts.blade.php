@@ -30,3 +30,5 @@
 <script src="{{ asset('assets/js/swiper.js') }}"></script>
 <script src="{{ asset('assets/js/jquery-validate.js') }}"></script>
 <script src="{{ asset('assets/js/price-ranger.js') }}"></script>
+
+@yield('scripts')

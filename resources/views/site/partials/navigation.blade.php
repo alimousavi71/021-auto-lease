@@ -43,7 +43,7 @@
 
                         <div class="header-account flex align-center">
                             <div class="flat-bt-top">
-                                <a class="sc-button" href="/credit-app">
+                                <a class="sc-button" href="{{ route('credit-application.index') }}">
                                     <i class="fas fa-credit-card"></i>
                                     <span>Credit App</span>
                                 </a>
@@ -79,7 +79,7 @@
             <div class="bottom-canvas">
                 <div class="menu-outer"></div>
                 <div class="button-mobi-sell">
-                    <a class="sc-button btn-icon center" href="/credit-app">
+                    <a class="sc-button btn-icon center" href="{{ route('credit-application.index') }}">
                         <i class="fas fa-credit-card"></i>
                         <span>Credit App</span>
                     </a>

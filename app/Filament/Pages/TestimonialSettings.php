@@ -25,6 +25,8 @@ class TestimonialSettings extends Page implements HasForms
 
     protected static ?string $navigationGroup = 'Settings';
 
+    protected static ?int $navigationSort = 103;
+
     protected static ?string $title = 'Testimonial Settings';
 
     protected static ?string $navigationLabel = 'Testimonials';

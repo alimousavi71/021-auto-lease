@@ -29,6 +29,8 @@
 <link rel="stylesheet" href="{{ asset('assets/css/styles.css?v=' . time()) }}">
 <link rel="stylesheet" href="{{ asset('assets/css/ai.css?v=' . time()) }}">
 
+@yield('styles')
+
 <!-- Favicon and Touch Icons -->
 <link rel="shortcut icon" href="{{ asset('assets/images/logo/Favicon.png') }}">
 <link rel="apple-touch-icon-precomposed" href="{{ asset('assets/images/logo/Favicon.png') }}">

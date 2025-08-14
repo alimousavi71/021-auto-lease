@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             CarSeeder::class,
             FaqCategorySeeder::class,
             FaqSeeder::class,
+            CreditApplicationSeeder::class,
         ]);
     }
 }

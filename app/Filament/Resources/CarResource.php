@@ -17,7 +17,7 @@ class CarResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-truck';
 
-    protected static ?string $navigationGroup = 'Vehicle Management';
+    protected static ?string $navigationGroup = 'Cars';
 
     protected static ?int $navigationSort = 1;
 
