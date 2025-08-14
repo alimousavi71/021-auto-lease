@@ -9,8 +9,6 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Collection;
 
 class CreditApplicationResource extends Resource
@@ -133,19 +131,19 @@ class CreditApplicationResource extends Resource
                         Forms\Components\FileUpload::make('driver_license_front')
                             ->label('Driver License Front')
                             ->directory('credit-applications/driver-licenses')
-                            ->visibility('public')
+                            ->visibility('private')
                             ->acceptedFileTypes(['image/*', 'application/pdf'])
                             ->maxSize(2048),
                         Forms\Components\FileUpload::make('driver_license_back')
                             ->label('Driver License Back')
                             ->directory('credit-applications/driver-licenses')
-                            ->visibility('public')
+                            ->visibility('private')
                             ->acceptedFileTypes(['image/*', 'application/pdf'])
                             ->maxSize(2048),
                         Forms\Components\FileUpload::make('insurance_proof')
                             ->label('Insurance Proof')
                             ->directory('credit-applications/insurance')
-                            ->visibility('public')
+                            ->visibility('private')
                             ->acceptedFileTypes(['image/*', 'application/pdf'])
                             ->maxSize(2048),
                     ])->columns(3),
@@ -172,6 +170,9 @@ class CreditApplicationResource extends Resource
     {
         return $table
             ->columns([
+                Tables\Columns\TextColumn::make('id')
+                    ->label('ID')
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('first_name')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('last_name')
@@ -231,7 +232,7 @@ class CreditApplicationResource extends Resource
                 Tables\Actions\ViewAction::make()
                     ->after(function (CreditApplication $record) {
                         // Mark as seen when viewed
-                        if (!$record->is_seen) {
+                        if (! $record->is_seen) {
                             $record->update(['is_seen' => true]);
                         }
                     }),
@@ -243,7 +244,7 @@ class CreditApplicationResource extends Resource
                     ->action(function (CreditApplication $record) {
                         $record->update(['is_seen' => true]);
                     })
-                    ->visible(fn (CreditApplication $record) => !$record->is_seen),
+                    ->visible(fn (CreditApplication $record) => ! $record->is_seen),
                 Tables\Actions\Action::make('mark_as_unseen')
                     ->label('Mark as Unseen')
                     ->icon('heroicon-o-eye-slash')

@@ -12,7 +12,7 @@ class UnseenCreditApplicationsTable extends BaseWidget
 {
     protected static ?string $heading = 'Unseen Credit Applications';
 
-    protected int | string | array $columnSpan = 'full';
+    protected int|string|array $columnSpan = 'full';
 
     public function table(Table $table): Table
     {

@@ -50,8 +50,8 @@ class CreditApplicationController extends Controller
 
     private function processSignature(string $signatureData): string
     {
-        $signatureFileName = 'signature_' . time() . '_' . uniqid() . '.png';
-        $signaturePath = 'credit-applications/signatures/' . $signatureFileName;
+        $signatureFileName = 'signature_'.time().'_'.uniqid().'.png';
+        $signaturePath = 'credit-applications/signatures/'.$signatureFileName;
 
         $base64Data = substr($signatureData, strpos($signatureData, ',') + 1);
         $signatureImage = base64_decode($base64Data);
@@ -98,7 +98,7 @@ class CreditApplicationController extends Controller
         Log::error('Credit application submission failed', [
             'user_email' => $request->email,
             'error' => $e->getMessage(),
-            'trace' => $e->getTraceAsString()
+            'trace' => $e->getTraceAsString(),
         ]);
 
         $this->cleanupUploadedFiles($uploadedFiles);
