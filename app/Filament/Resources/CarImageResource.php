@@ -20,6 +20,12 @@ class CarImageResource extends Resource
 
     protected static ?int $navigationSort = 3;
 
+    // Hide from navigation since photo management is now integrated into CarResource
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false;
+    }
+
     public static function form(Form $form): Form
     {
         return $form

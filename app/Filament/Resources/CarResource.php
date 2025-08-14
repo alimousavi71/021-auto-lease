@@ -196,6 +196,43 @@ class CarResource extends Resource
                             ->maxValue(50000),
                     ])->columns(2),
 
+                Forms\Components\Section::make('Car Photos')
+                    ->schema([
+                        Forms\Components\Repeater::make('images')
+                            ->relationship('images')
+                            ->schema([
+                                Forms\Components\FileUpload::make('image_path')
+                                    ->label('Car Image')
+                                    ->image()
+                                    ->imageEditor()
+                                    ->imageResizeMode('cover')
+                                    ->imageCropAspectRatio('16:9')
+                                    ->directory('car-images')
+                                    ->disk('public')
+                                    ->visibility('public')
+                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                                    ->maxSize(2048) // 2MB max
+                                    ->required()
+                                    ->columnSpanFull(),
+
+                                Forms\Components\TextInput::make('alt_text')
+                                    ->label('Alt Text')
+                                    ->maxLength(255)
+                                    ->placeholder('Car description for accessibility'),
+
+                                Forms\Components\Toggle::make('is_primary')
+                                    ->label('Primary Image')
+                                    ->default(false)
+                                    ->helperText('This will be the main image for the car'),
+                            ])
+                            ->columns(2)
+                            ->defaultItems(0)
+                            ->reorderable()
+                            ->collapsible()
+                            ->itemLabel(fn (array $state): ?string => $state['alt_text'] ?? 'Car Image')
+                            ->columnSpanFull(),
+                    ]),
+
                 Forms\Components\Section::make('Features')
                     ->schema([
                         Forms\Components\CheckboxList::make('features')
@@ -223,6 +260,12 @@ class CarResource extends Resource
     {
         return $table
             ->columns([
+                Tables\Columns\ImageColumn::make('primaryImageSingle.image_path')
+                    ->label('Image')
+                    ->disk('public')
+                    ->size(60)
+                    ->circular(),
+
                 Tables\Columns\TextColumn::make('name')
                     ->label('Car Name')
                     ->searchable()
@@ -249,6 +292,11 @@ class CarResource extends Resource
                 Tables\Columns\TextColumn::make('monthly_payment')
                     ->label('Monthly Payment')
                     ->money('USD')
+                    ->sortable(),
+
+                Tables\Columns\TextColumn::make('images_count')
+                    ->label('Photos')
+                    ->counts('images')
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('features_count')

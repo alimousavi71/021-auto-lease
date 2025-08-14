@@ -81,6 +81,14 @@ class Car extends Model
     }
 
     /**
+     * Get the single primary image for the car.
+     */
+    public function primaryImageSingle()
+    {
+        return $this->hasOne(CarImage::class)->where('is_primary', true);
+    }
+
+    /**
      * Scope a query to only include active cars.
      */
     public function scopeActive($query)
