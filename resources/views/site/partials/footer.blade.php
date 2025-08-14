@@ -7,10 +7,10 @@
                 <div class="col-lg-3 col-md-6 col-sm-6 col-12">
                     <div class="widget widget-menu footer-col-block">
                         <div class="footer-heading-desktop">
-                            <h4>About Novauto</h4>
+                            <h4>About 021 Auto Leasing</h4>
                         </div>
                         <div class="footer-heading-mobie">
-                            <h4>About Novauto</h4>
+                            <h4>About 021 Auto Leasing</h4>
                         </div>
                         <ul class="box-menu tf-collapse-content">
                             <li><a href="#">About Us</a></li>

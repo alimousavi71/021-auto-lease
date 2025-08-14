@@ -27,6 +27,7 @@ class DatabaseSeeder extends Seeder
             FaqCategorySeeder::class,
             FaqSeeder::class,
             CreditApplicationSeeder::class,
+            FreeQuoteRequestSeeder::class,
         ]);
     }
 }

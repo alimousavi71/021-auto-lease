@@ -3,6 +3,7 @@
 use App\Http\Controllers\CarController;
 use App\Http\Controllers\CreditApplicationController;
 use App\Http\Controllers\FileDownloadController;
+use App\Http\Controllers\FreeQuoteRequestController;
 use App\Http\Controllers\WebsiteController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,6 +18,10 @@ Route::get('/cars/{slug}', [CarController::class, 'show'])->name('cars.show');
 // Credit Application routes
 Route::get('/credit-application', [CreditApplicationController::class, 'index'])->name('credit-application.index');
 Route::post('/credit-application', [CreditApplicationController::class, 'store'])->name('credit-application.store');
+
+// Free Quote Request routes
+Route::get('/free-quote-request', [FreeQuoteRequestController::class, 'index'])->name('free-quote-request.index');
+Route::post('/free-quote-request', [FreeQuoteRequestController::class, 'store'])->name('free-quote-request.store');
 
 // Protected routes for file downloads (requires authentication)
 Route::middleware(['auth'])->group(function () {

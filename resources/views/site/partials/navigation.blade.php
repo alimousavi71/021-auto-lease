@@ -47,7 +47,7 @@
                                     <i class="fas fa-credit-card"></i>
                                     <span>Credit App</span>
                                 </a>
-                                <a class="sc-button" href="/free-quote">
+                                <a class="sc-button" href="{{ route('free-quote-request.index') }}">
                                     <i class="fas fa-calculator"></i>
                                     <span>Free Quote</span>
                                 </a>
@@ -83,7 +83,7 @@
                         <i class="fas fa-credit-card"></i>
                         <span>Credit App</span>
                     </a>
-                    <a class="sc-button btn-icon center" href="/free-quote">
+                    <a class="sc-button btn-icon center" href="{{ route('free-quote-request.index') }}">
                         <i class="fas fa-calculator"></i>
                         <span>Free Quote</span>
                     </a>

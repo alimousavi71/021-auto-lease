@@ -48,7 +48,7 @@ return new class extends Migration
             // Credit Info
             $table->string('credit_card_information');
 
-            // Nova Pro Info
+            // 021 Auto Leasing Info
             $table->enum('currently_working_with_nova_pro', ['Yes', 'No']);
             $table->string('employer_address');
             $table->string('employer_phone_number');

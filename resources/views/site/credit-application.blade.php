@@ -274,13 +274,13 @@
                             </div>
                         </div>
 
-                        <!-- Nova Pro Information -->
+                        <!-- 021 Auto Leasing Information -->
                         <div class="form-section">
-                            <h3>Nova Pro Information</h3>
+                            <h3>021 Auto Leasing Information</h3>
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="currently_working_with_nova_pro">Are you currently working with Nova Pro? <span class="required">*</span></label>
+                                        <label for="currently_working_with_nova_pro">Are you currently working with 021 Auto Leasing? <span class="required">*</span></label>
                                         <select id="currently_working_with_nova_pro" name="currently_working_with_nova_pro" class="form-control" required>
                                             <option value="">Select...</option>
                                             <option value="Yes" {{ old('currently_working_with_nova_pro') == 'Yes' ? 'selected' : '' }}>Yes</option>

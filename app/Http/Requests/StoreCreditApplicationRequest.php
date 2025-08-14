@@ -92,7 +92,7 @@ class StoreCreditApplicationRequest extends FormRequest
             'insurance_proof.mimes' => 'Insurance proof must be a JPEG, PNG, JPG, or PDF file.',
             'insurance_proof.max' => 'Insurance proof file size must not exceed 2MB.',
             'credit_card_information.required' => 'Credit card information is required.',
-            'currently_working_with_nova_pro.required' => 'Please specify if you are currently working with Nova Pro.',
+            'currently_working_with_nova_pro.required' => 'Please specify if you are currently working with 021 Auto Leasing.',
             'employer_address.required' => 'Employer address is required.',
             'employer_phone_number.required' => 'Employer phone number is required.',
             'signature.required' => 'Signature is required.',

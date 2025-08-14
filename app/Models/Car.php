@@ -89,6 +89,14 @@ class Car extends Model
     }
 
     /**
+     * Get the free quote requests for the car.
+     */
+    public function freeQuoteRequests(): HasMany
+    {
+        return $this->hasMany(FreeQuoteRequest::class);
+    }
+
+    /**
      * Scope a query to only include active cars.
      */
     public function scopeActive($query)

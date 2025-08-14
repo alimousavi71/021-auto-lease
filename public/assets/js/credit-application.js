@@ -212,7 +212,7 @@ $(document).ready(function () {
             },
             currently_working_with_nova_pro: {
                 required:
-                    "Please specify if you are currently working with Nova Pro.",
+                    "Please specify if you are currently working with 021 Auto Leasing.",
             },
             employer_address: {
                 required: "Employer address is required.",

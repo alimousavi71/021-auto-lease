@@ -98,7 +98,7 @@ class ViewCreditApplication extends ViewRecord
                                         'Cosigner' => 'warning',
                                     }),
                                 TextEntry::make('currently_working_with_nova_pro')
-                                    ->label('Currently Working with Nova Pro')
+                                    ->label('Currently Working with 021 Auto Leasing')
                                     ->badge()
                                     ->color(fn (string $state): string => match ($state) {
                                         'Yes' => 'success',
