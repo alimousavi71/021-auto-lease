@@ -182,12 +182,15 @@
     .action-buttons {
         flex-direction: column;
         gap: 0.5rem;
+        width: 100%;
     }
 
     .view-car-btn,
     .chat-now-btn {
         padding: 0.625rem 0.875rem;
         font-size: 0.8rem;
+        width: 100%;
+        min-width: 100%;
     }
 
     .view-car-btn i,
@@ -199,12 +202,15 @@
 @media (max-width: 480px) {
     .action-buttons {
         margin-top: 0.75rem;
+        width: 100%;
     }
 
     .view-car-btn,
     .chat-now-btn {
         padding: 0.5rem 0.75rem;
         font-size: 0.75rem;
+        width: 100%;
+        min-width: 100%;
     }
 
     .view-car-btn i,

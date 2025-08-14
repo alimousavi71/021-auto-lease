@@ -16,7 +16,7 @@
         <div id="pagee" class="clearfix">
             @include('site.partials.navigation')
 
-            <div class="page-content" style="min-height: 50vh;">
+            <div class="page-content" style="min-height: 80vh;">
                 @yield('content')
             </div>
 
