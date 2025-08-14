@@ -164,4 +164,9 @@ class CachedSettingService
     {
         return $this->get(SettingKey::TESTIMONIALS, []);
     }
+
+    public function getCrispWebsiteId(): string
+    {
+        return $this->get(SettingKey::CRISP_WEBSITE_ID, '');
+    }
 }

@@ -22,7 +22,7 @@ class WebsiteController extends Controller
         $cars = Car::with(['features', 'images'])
             ->active()
             ->orderBy('created_at', 'desc')
-            ->limit(12)
+            ->limit(9)
             ->get();
 
         return view('site.index', [

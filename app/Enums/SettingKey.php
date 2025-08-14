@@ -30,6 +30,9 @@ enum SettingKey: string
     // Social Links & Contact
     case SOCIAL_LINKS = 'social_links';
 
+    // Third-party Integrations
+    case CRISP_WEBSITE_ID = 'crisp_website_id';
+
     /**
      * Get all enum values as an array
      */
@@ -58,6 +61,7 @@ enum SettingKey: string
             self::TESTIMONIAL_DESCRIPTION => 'Testimonial Description',
             self::TESTIMONIALS => 'Testimonials',
             self::SOCIAL_LINKS => 'Social Links',
+            self::CRISP_WEBSITE_ID => 'Crisp Website ID',
         };
     }
 }

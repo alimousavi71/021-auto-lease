@@ -22,12 +22,14 @@ class FreeQuoteRequest extends Model
         'trading_current_vehicle',
         'additional_information',
         'car_id',
+        'is_seen',
     ];
 
     protected $casts = [
         'know_vehicle' => 'boolean',
         'working_with_021_auto_leasing' => 'boolean',
         'trading_current_vehicle' => 'boolean',
+        'is_seen' => 'boolean',
     ];
 
     public function car()

@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             SettingSeeder::class,
+            CrispSettingSeeder::class,
             FeatureSeeder::class,
             CarSeeder::class,
             FaqCategorySeeder::class,

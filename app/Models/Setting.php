@@ -133,4 +133,12 @@ class Setting extends Model
     {
         return static::getValue(SettingKey::TESTIMONIAL_DESCRIPTION, '');
     }
+
+    /**
+     * Helper method to get Crisp website ID.
+     */
+    public static function getCrispWebsiteId(): string
+    {
+        return static::getValue(SettingKey::CRISP_WEBSITE_ID, '');
+    }
 }

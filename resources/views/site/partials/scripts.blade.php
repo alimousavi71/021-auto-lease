@@ -32,3 +32,18 @@
 <script src="{{ asset('assets/js/price-ranger.js') }}"></script>
 
 @yield('scripts')
+
+<!-- Crisp Chat Integration -->
+@if($crispWebsiteId)
+<script type="text/javascript">
+    window.$crisp=[];
+    window.CRISP_WEBSITE_ID="{{ $crispWebsiteId }}";
+    (function(){
+        const d=document;
+        const s=d.createElement("script");
+        s.src="https://client.crisp.chat/l.js";
+        s.async=1;
+        d.getElementsByTagName("head")[0].appendChild(s);
+    })();
+</script>
+@endif

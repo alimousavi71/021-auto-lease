@@ -98,6 +98,14 @@ class FreeQuoteRequestResource extends Resource
                             ->maxLength(65535)
                             ->columnSpanFull(),
                     ]),
+
+                Forms\Components\Section::make('Admin Status')
+                    ->schema([
+                        Forms\Components\Toggle::make('is_seen')
+                            ->label('Mark as Seen')
+                            ->helperText('Toggle this to mark the request as seen by admin')
+                            ->default(false),
+                    ]),
             ]);
     }
 
@@ -152,6 +160,14 @@ class FreeQuoteRequestResource extends Resource
                     ->falseIcon('heroicon-o-x-circle')
                     ->trueColor('success')
                     ->falseColor('gray'),
+                Tables\Columns\IconColumn::make('is_seen')
+                    ->label('Seen')
+                    ->boolean()
+                    ->trueIcon('heroicon-o-eye')
+                    ->falseIcon('heroicon-o-eye-slash')
+                    ->trueColor('success')
+                    ->falseColor('danger')
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -162,6 +178,11 @@ class FreeQuoteRequestResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
+                Tables\Filters\TernaryFilter::make('is_seen')
+                    ->label('Seen Status')
+                    ->placeholder('All Requests')
+                    ->trueLabel('Seen Requests')
+                    ->falseLabel('Unseen Requests'),
                 Tables\Filters\SelectFilter::make('know_vehicle')
                     ->options([
                         '1' => 'Knows Vehicle',
@@ -195,12 +216,56 @@ class FreeQuoteRequestResource extends Resource
                     ]),
             ])
             ->actions([
-                Tables\Actions\ViewAction::make(),
+                Tables\Actions\ViewAction::make()
+                    ->after(function (FreeQuoteRequest $record) {
+                        // Mark as seen when viewed
+                        if (! $record->is_seen) {
+                            $record->update(['is_seen' => true]);
+                        }
+                    }),
+                Tables\Actions\Action::make('mark_as_seen')
+                    ->label('Mark as Seen')
+                    ->icon('heroicon-o-eye')
+                    ->color('success')
+                    ->requiresConfirmation()
+                    ->action(function (FreeQuoteRequest $record) {
+                        $record->update(['is_seen' => true]);
+                    })
+                    ->visible(fn (FreeQuoteRequest $record) => ! $record->is_seen),
+                Tables\Actions\Action::make('mark_as_unseen')
+                    ->label('Mark as Unseen')
+                    ->icon('heroicon-o-eye-slash')
+                    ->color('warning')
+                    ->requiresConfirmation()
+                    ->action(function (FreeQuoteRequest $record) {
+                        $record->update(['is_seen' => false]);
+                    })
+                    ->visible(fn (FreeQuoteRequest $record) => $record->is_seen),
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
+                    Tables\Actions\BulkAction::make('mark_as_seen')
+                        ->label('Mark as Seen')
+                        ->icon('heroicon-o-eye')
+                        ->color('success')
+                        ->requiresConfirmation()
+                        ->action(function (Collection $records) {
+                            $records->each(function ($record) {
+                                $record->update(['is_seen' => true]);
+                            });
+                        }),
+                    Tables\Actions\BulkAction::make('mark_as_unseen')
+                        ->label('Mark as Unseen')
+                        ->icon('heroicon-o-eye-slash')
+                        ->color('warning')
+                        ->requiresConfirmation()
+                        ->action(function (Collection $records) {
+                            $records->each(function ($record) {
+                                $record->update(['is_seen' => false]);
+                            });
+                        }),
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
