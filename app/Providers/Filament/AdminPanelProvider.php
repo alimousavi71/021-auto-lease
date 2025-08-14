@@ -29,6 +29,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('021 AUTO LEASING')
             ->brandLogo(asset('assets/images/logo/logo.png'))
             ->brandLogoHeight('2.5rem')
+            ->favicon(asset('assets/images/logo/Favicon.png'))
             ->colors([
                 'primary' => Color::Amber,
             ])

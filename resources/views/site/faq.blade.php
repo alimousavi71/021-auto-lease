@@ -51,7 +51,9 @@
                                 <div class="flat-toggle style-2">
                                     <div class="toggle-title flex align-center">
                                         <h5 class="fw-6">{{ $faq->question }}</h5>
-                                        <div class="btn-toggle"></div>
+                                        <div class="btn-toggle">
+                                            <i class="fas fa-chevron-down toggle-icon"></i>
+                                        </div>
                                     </div>
                                     <div class="toggle-content section-desc">
                                         <p class="texts">{!! nl2br(e($faq->answer)) !!}</p>

@@ -772,3 +772,239 @@ html {
 .mobile-menu .button-mobi-sell .sc-button:hover i {
     color: #ffffff !important;
 }
+
+/* FAQ Toggle Icon Styling with Font Awesome */
+.flat-toggle.style-2 .btn-toggle {
+    position: absolute;
+    right: 30px;
+    top: 26px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+}
+
+/* Override existing custom font styles */
+.flat-toggle.style-2 .btn-toggle::after {
+    display: none !important;
+}
+
+.flat-toggle.style-2 .toggle-title.active .btn-toggle::after {
+    display: none !important;
+}
+
+.flat-toggle.style-2 .btn-toggle .toggle-icon {
+    font-size: 14px;
+    color: #24272c;
+    transition: all 0.3s ease;
+}
+
+.flat-toggle.style-2 .toggle-title.active .btn-toggle .toggle-icon {
+    color: #ff7101;
+    transform: rotate(180deg);
+}
+
+.flat-toggle.style-2.activ {
+    background-color: rgba(255, 113, 1, 0.06);
+    border: 1px solid rgba(255, 113, 1, 0.06);
+}
+
+/* RTL Support for FAQ toggle */
+.rtl .flat-toggle.style-2 .btn-toggle {
+    left: 30px;
+    right: unset;
+}
+
+/* Dark theme support for FAQ toggle */
+.dark-theme .flat-toggle.style-2 .btn-toggle .toggle-icon {
+    color: #ffffff;
+}
+
+.dark-theme .flat-toggle.style-2 .toggle-title.active .btn-toggle .toggle-icon {
+    color: #ff7101;
+}
+
+/* Responsive FAQ toggle */
+@media (max-width: 768px) {
+    .flat-toggle.style-2 .btn-toggle {
+        right: 20px;
+        top: 20px;
+        width: 18px;
+        height: 18px;
+    }
+
+    .flat-toggle.style-2 .btn-toggle .toggle-icon {
+        font-size: 12px;
+    }
+
+    .rtl .flat-toggle.style-2 .btn-toggle {
+        left: 20px;
+        right: unset;
+    }
+}
+
+@media (max-width: 480px) {
+    .flat-toggle.style-2 .btn-toggle {
+        right: 15px;
+        top: 18px;
+        width: 16px;
+        height: 16px;
+    }
+
+    .flat-toggle.style-2 .btn-toggle .toggle-icon {
+        font-size: 11px;
+    }
+
+    .rtl .flat-toggle.style-2 .btn-toggle {
+        left: 15px;
+        right: unset;
+    }
+}
+
+/* Page Content Styling */
+.page-content {
+    padding: 2rem 0;
+    line-height: 1.6;
+    color: #333;
+}
+
+.page-content h1,
+.page-content h2,
+.page-content h3,
+.page-content h4,
+.page-content h5,
+.page-content h6 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: #24272c;
+    font-weight: 600;
+}
+
+.page-content h1 {
+    font-size: 2.5rem;
+    border-bottom: 2px solid #ff7101;
+    padding-bottom: 0.5rem;
+}
+
+.page-content h2 {
+    font-size: 2rem;
+    color: #ff7101;
+}
+
+.page-content h3 {
+    font-size: 1.5rem;
+}
+
+.page-content h4 {
+    font-size: 1.25rem;
+}
+
+.page-content p {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.page-content ul,
+.page-content ol {
+    margin-bottom: 1rem;
+    padding-left: 2rem;
+}
+
+.page-content li {
+    margin-bottom: 0.5rem;
+}
+
+.page-content a {
+    color: #ff7101;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.page-content a:hover {
+    color: #e65a00;
+    text-decoration: underline;
+}
+
+.page-content blockquote {
+    border-left: 4px solid #ff7101;
+    padding-left: 1rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    color: #666;
+}
+
+.page-content code {
+    background: #f8f9fa;
+    padding: 0.2rem 0.4rem;
+    border-radius: 3px;
+    font-family: "Courier New", monospace;
+    font-size: 0.9rem;
+}
+
+.page-content pre {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 5px;
+    overflow-x: auto;
+    margin: 1rem 0;
+}
+
+.page-content pre code {
+    background: none;
+    padding: 0;
+}
+
+/* Responsive page content */
+@media (max-width: 768px) {
+    .page-content {
+        padding: 1.5rem 0;
+    }
+
+    .page-content h1 {
+        font-size: 2rem;
+    }
+
+    .page-content h2 {
+        font-size: 1.75rem;
+    }
+
+    .page-content h3 {
+        font-size: 1.25rem;
+    }
+
+    .page-content h4 {
+        font-size: 1.1rem;
+    }
+
+    .page-content p {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-content {
+        padding: 1rem 0;
+    }
+
+    .page-content h1 {
+        font-size: 1.75rem;
+    }
+
+    .page-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .page-content h3 {
+        font-size: 1.2rem;
+    }
+
+    .page-content h4 {
+        font-size: 1rem;
+    }
+
+    .page-content p {
+        font-size: 0.9rem;
+    }
+}
